@@ -97,7 +97,7 @@ On desktop (≥1200 px wide) the shell is a fixed-height grid: 48 px top bar, 23
 
 ### Welcome (`/`)
 
-A hero (“A Practical Guide for Buyers and Tenants in HK”) with a scannable QR code, three journey cards each with a dashboard chart screenshot, its question, description and filter meta, joined by translucent accent arrows, a short facts strip and the data note. The primary CTA starts `/market`. The cards are previews; navigation is through the CTA and the stage stepper.
+A hero (“A Practical Guide for Buyers and Tenants in HK”) with a scannable QR code, three journey cards each with a dashboard chart screenshot, its question, description and filter meta, joined by translucent accent arrows, a short facts strip and the data note. The primary CTA starts `/market`; beside it, **View report** opens the published PDF report in a new tab, where it can be read or downloaded. The cards are previews; navigation is through the CTA and the stage stepper.
 
 ### Stage 1 — Market pulse (`/market`)
 

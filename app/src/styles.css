@@ -627,6 +627,33 @@ button {
   background: var(--highlight);
 }
 
+/* Quiet companion to the primary CTA: opens the PDF report in a new tab. */
+.btn-report {
+  gap: 6px;
+  border-color: var(--highlight);
+  color: var(--highlight-strong);
+  font-weight: 600;
+}
+
+.btn-report:hover {
+  border-color: var(--highlight-strong);
+  background: #fdf7e6;
+}
+
+.btn-chip {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  height: 13px;
+  padding: 0 4px;
+  border-radius: 3px;
+  background: var(--highlight);
+  color: var(--highlight-strong);
+  font-size: 7.5px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
 .btn-icon {
   width: 20px;
   height: 20px;

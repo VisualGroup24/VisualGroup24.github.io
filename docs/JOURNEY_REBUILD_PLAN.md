@@ -42,7 +42,7 @@
 
 **Content**
 
-1. Hero: “A Practical Guide for Buyers and Tenants in HK.”, lead, CTA **Start exploring** (`/market` with the brief), and the share QR code at the left.
+1. Hero: “A Practical Guide for Buyers and Tenants in HK.”, lead, CTA **Start exploring** (`/market` with the brief) with **View report** beside it (the published PDF at `report/hong-kong-private-housing-guide.pdf`, opened in a new tab), and the share QR code at the left.
 2. Three journey cards: number, title, a dashboard screenshot (yield vs mortgage, choropleth, what your budget buys), question, one-line description and filter hints, linked by translucent accent arrows that overlap the card edges. All three are always available.
 3. Facts strip: 30 years of RVD indices · 18 land-only districts · estate-level history and current listings.
 4. Data footline with source attribution and a Methods link.

@@ -43,6 +43,7 @@ const STAGES = [
 export default function Home() {
   const brief = useJourney();
   const search = buildFilterSearch(brief);
+  const reportUrl = `${import.meta.env.BASE_URL}report/hong-kong-private-housing-guide.pdf`;
 
   return (
     <div className="welcome">
@@ -65,6 +66,15 @@ export default function Home() {
             <Link className="btn btn-primary btn-lg" to={{ pathname: "/market", search }}>
               Start exploring <span aria-hidden="true">→</span>
             </Link>
+            <a
+              className="btn btn-lg btn-report"
+              href={reportUrl}
+              target="_blank"
+              rel="noreferrer"
+              title="Open the PDF report in a new tab — download it from there"
+            >
+              View report <span className="btn-chip" aria-hidden="true">PDF</span>
+            </a>
           </div>
         </div>
       </header>
