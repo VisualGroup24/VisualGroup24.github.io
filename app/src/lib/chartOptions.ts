@@ -1,10 +1,6 @@
-import { useMemo } from "react";
-import { useTheme } from "../state/theme";
-
-export const CHART_FONT = '"Inter", "Noto Sans HK", system-ui, -apple-system, "Segoe UI", sans-serif';
+export const CHART_FONT = '"Outfit", "Noto Sans HK", system-ui, -apple-system, "Segoe UI", sans-serif';
 
 export type ChartTheme = {
-  dark: boolean;
   text: string;
   muted: string;
   axisLabel: string;
@@ -13,13 +9,16 @@ export type ChartTheme = {
   splitLine: string;
   tooltipBg: string;
   tooltipFg: string;
+  /** Panel surface, used for marker borders that sit on the chart. */
+  surface: string;
+  /** Low-contrast series for points that are outside the budget. */
+  faint: string;
   teal: string;
   tealFill: string;
   amber: string;
   amberFill: string;
   rose: string;
   roseFill: string;
-  blue: string;
   slate: string;
   /** Rent-to-income bands: below the person's cap, between cap and 100%, over 100%. */
   rtiOk: string;
@@ -28,68 +27,45 @@ export type ChartTheme = {
   island: string;
   kowloon: string;
   nt: string;
-  series: string[];
 };
 
-export function makeChartTheme(dark: boolean): ChartTheme {
-  return dark
-    ? {
-        dark: true,
-        text: "#e2e8f0",
-        muted: "#94a3b8",
-        axisLabel: "#94a3b8",
-        axisLine: "rgba(148,163,184,0.35)",
-        borderLine: "rgba(148,163,184,0.4)",
-        splitLine: "rgba(148,163,184,0.16)",
-        tooltipBg: "rgba(2,6,23,0.95)",
-        tooltipFg: "#f1f5f9",
-        teal: "#2dd4bf",
-        tealFill: "rgba(45,212,191,0.2)",
-        amber: "#fbbf24",
-        amberFill: "rgba(251,191,36,0.18)",
-        rose: "#fb7185",
-        roseFill: "rgba(251,113,133,0.18)",
-        blue: "#60a5fa",
-        slate: "#94a3b8",
-        rtiOk: "#34d399",
-        rtiWarn: "#fbbf24",
-        rtiOver: "#fb7185",
-        island: "#60a5fa",
-        kowloon: "#fbbf24",
-        nt: "#4ade80",
-        series: ["#2dd4bf", "#fbbf24", "#60a5fa", "#fb7185", "#a78bfa", "#34d399"],
-      }
-    : {
-        dark: false,
-        text: "#0f172a",
-        muted: "#64748b",
-        axisLabel: "#64748b",
-        axisLine: "rgba(100,116,139,0.35)",
-        borderLine: "rgba(100,116,139,0.4)",
-        splitLine: "rgba(100,116,139,0.16)",
-        tooltipBg: "rgba(15,23,42,0.94)",
-        tooltipFg: "#f8fafc",
-        teal: "#0f766e",
-        tealFill: "rgba(15,118,110,0.18)",
-        amber: "#b45309",
-        amberFill: "rgba(180,83,9,0.16)",
-        rose: "#be123c",
-        roseFill: "rgba(190,18,60,0.14)",
-        blue: "#1d4ed8",
-        slate: "#475569",
-        rtiOk: "#047857",
-        rtiWarn: "#b45309",
-        rtiOver: "#be123c",
-        island: "#2563eb",
-        kowloon: "#d97706",
-        nt: "#15803d",
-        series: ["#0f766e", "#b45309", "#1d4ed8", "#be123c", "#7c3aed", "#0e7490"],
-      };
+/**
+ * The app is light-only. The palette is the University of Hong Kong brand
+ * palette: deep green, gold, mint and warm greys, with amber and clay kept as
+ * functional colours for warning and negative states.
+ */
+export const CHART_THEME: ChartTheme = {
+  text: "#121b17",
+  muted: "#69726e",
+  axisLabel: "#69726e",
+  axisLine: "rgba(105,114,110,0.35)",
+  borderLine: "rgba(105,114,110,0.4)",
+  splitLine: "rgba(105,114,110,0.16)",
+  tooltipBg: "#121b17",
+  tooltipFg: "#ffffff",
+  surface: "#ffffff",
+  faint: "#c3d2cb",
+  teal: "#034638",
+  tealFill: "rgba(3,70,56,0.16)",
+  amber: "#8a6a1f",
+  amberFill: "rgba(225,183,75,0.22)",
+  rose: "#be123c",
+  roseFill: "rgba(190,18,60,0.12)",
+  slate: "#69726e",
+  rtiOk: "#027e4a",
+  rtiWarn: "#b45309",
+  rtiOver: "#be123c",
+  island: "#4775d1",
+  kowloon: "#c95c54",
+  nt: "#68b45b",
+};
+
+export function makeChartTheme(): ChartTheme {
+  return CHART_THEME;
 }
 
 export function useChartTheme(): ChartTheme {
-  const mode = useTheme((state) => state.mode);
-  return useMemo(() => makeChartTheme(mode === "dark"), [mode]);
+  return CHART_THEME;
 }
 
 /** Shared option defaults: tooltip chrome, legend type and text styling. */

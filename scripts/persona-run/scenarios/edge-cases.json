@@ -1,0 +1,57 @@
+{
+  "outName": "edge-cases",
+  "viewport": { "w": 1440, "h": 900 },
+  "scale": 1.5,
+  "personas": [
+    {
+      "id": "chloe-renter-dead-end",
+      "name": "Chloe, 27",
+      "profile": "HK$32k/mo, 350 ft², RTI 40%. Eastern is outside the cap, so the shortlist should be empty.",
+      "tenure": "rent",
+      "income": 32000,
+      "size": 350,
+      "rti": 40,
+      "district": "C",
+      "compare": "B",
+      "mtrBand": "<=10",
+      "sort": "value",
+      "visitRows": [0]
+    },
+    {
+      "id": "kwok-sha-tin-filters",
+      "name": "Kwok family — filter stress",
+      "profile": "Same buyer brief in Sha Tin with age 10–19, MTR ≤10 and txn ≥5; the combination may return no estates.",
+      "tenure": "buy",
+      "income": 58000,
+      "size": 520,
+      "deposit": 35,
+      "rate": 3.875,
+      "years": 30,
+      "dsr": 40,
+      "district": "R",
+      "compare": "J",
+      "inBudgetOnly": true,
+      "ageBand": "10-19",
+      "mtrBand": "<=10",
+      "minVolume": 5,
+      "sort": "yield",
+      "visitRows": [0]
+    },
+    {
+      "id": "stephen-high-income",
+      "name": "Stephen, 45",
+      "profile": "HK$150k/mo, 700 ft², 50% deposit, 25 years, DSR 50%; every district is inside the ceiling.",
+      "tenure": "buy",
+      "income": 150000,
+      "size": 700,
+      "deposit": 50,
+      "rate": 3.875,
+      "years": 25,
+      "dsr": 50,
+      "district": "A",
+      "compare": "D",
+      "sort": "yield",
+      "visitRows": [0, 1]
+    }
+  ]
+}

@@ -2,6 +2,7 @@
 
 > **Complete.** The three-stage revision landed on 2026-11-12, replacing the earlier five-stage layout. This document holds the stage specifications, state model and verification record for future work.
 > **Last updated:** 2026-11-13
+> **Palette note:** the app was re-skinned to a light-only HKU-inspired palette in November 2026; the dark-mode references below describe the earlier revision.
 > **Repo:** `C:\Users\micha\Desktop\dsh\visualProject` (git, branch `main`)
 > **App:** React 19 · Vite 8 · Tailwind 4 · ECharts 6 · Leaflet · Zustand · React Router 7
 

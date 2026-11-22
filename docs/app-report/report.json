@@ -1,0 +1,777 @@
+{
+  "scenario": "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\scripts\\persona-run\\scenarios\\report-personas.json",
+  "base": "http://127.0.0.1:5173",
+  "startedAt": "2026-11-21T10:53:36.744Z",
+  "finishedAt": "2026-11-21T10:55:45.895Z",
+  "personas": [
+    {
+      "id": "stephen-buyer",
+      "persona": {
+        "name": "Stephen, 45",
+        "profile": "Senior banker, HK$150k/mo, 700 ft² on Hong Kong Island, 50% deposit, 25 years, DSR 50%; Central and Western against Southern, MTR ≤10 and yield sort",
+        "tenure": "buy",
+        "income": 150000,
+        "size": 700,
+        "district": "A"
+      },
+      "applied": {
+        "income": "150000",
+        "size": "700",
+        "rate": "3.875",
+        "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$150,000/mo\nFLAT SIZE\n700 ft²\nDEPOSIT\n50%\nMORTGAGE RATE\n3.88%\nDSR CAP\n50%\n40%\n50%\n60%\nLOAN TERM\n25 yrs\n10 years\n15 years\n20 years\n25 years\n30 years\n35 years\n40 years\nMaximum price\nHK$28.79M\nMonthly payment\nHK$75,000\nDSR at ceiling\n50%\nAfter +200 bp\nHK$91,660\nDISTRICT\n0 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL"
+      },
+      "stages": {
+        "home": {
+          "url": "/",
+          "title": "HK Housing Atlas",
+          "header": "",
+          "rail": "",
+          "kpis": [],
+          "panels": [],
+          "table": [],
+          "shortlisted": null,
+          "filters": {},
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 0
+          }
+        },
+        "market": {
+          "url": "/market?tenure=buy&income=150000&deposit=50&rate=3.88&size=700&years=25",
+          "title": "HK Housing Atlas",
+          "header": "STAGE 1 · MARKET PULSE\nShould you move now — and is it a buyer's or tenant's market?\nPrices and rents against each other, yields against mortgage rates, and the buy-versus-rent gap for the same flat. Choose a path to set the later stages.\n5y\n10y\nAll\nAll\nA\nB\nC\nD\nE\nNext: find your district\n→",
+          "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$150,000/mo\nFLAT SIZE\n700 ft²\nDEPOSIT\n50%\nMORTGAGE RATE\n3.88%\nDSR CAP\n50%\n40%\n50%\n60%\nLOAN TERM\n25 yrs\n10 years\n15 years\n20 years\n25 years\n30 years\n35 years\n40 years\nMaximum price\nHK$28.79M\nMonthly payment\nHK$75,000\nDSR at ceiling\n50%\nAfter +200 bp\nHK$91,660\nDISTRICT\n0 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL",
+          "kpis": [
+            {
+              "label": "PRICE INDEX",
+              "value": "88.8",
+              "delta": "YoY +11.0% · Aug 26",
+              "tone": "stat-delta pos"
+            },
+            {
+              "label": "RENT INDEX",
+              "value": "109.2",
+              "delta": "YoY +5.3%",
+              "tone": "stat-delta pos"
+            },
+            {
+              "label": "GROSS YIELD",
+              "value": "2.86%",
+              "delta": "mean A–E · Aug 26",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "YIELD − MORTGAGE",
+              "value": "-1.11%",
+              "delta": "yield 2.86% vs 3.97%",
+              "tone": "stat-delta neg"
+            },
+            {
+              "label": "MEDIAN PAYMENT",
+              "value": "HK$21,269",
+              "delta": "500 ft² · 2025 (income year)",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MEDIAN RENT",
+              "value": "HK$21,456",
+              "delta": "500 ft² · 2025",
+              "tone": "stat-delta"
+            }
+          ],
+          "panels": [
+            {
+              "title": "Price and rent indices",
+              "subtitle": "Sept 16 – Aug 26 · 2019 = 100",
+              "body": "",
+              "footer": "6 policy and rate events marked; drag to zoom."
+            },
+            {
+              "title": "Yield vs effective mortgage rate",
+              "subtitle": "Gross yield · HIBOR+1.3 · BLR−2.5",
+              "body": "",
+              "footer": "Shaded band = gap between the yield and the H-plan proxy."
+            },
+            {
+              "title": "Buy vs rent, same flat",
+              "subtitle": "18-district median · 500 ft² · 2001–2025",
+              "body": "",
+              "footer": "Last crossover 2025 on the standard 70% loan benchmark; the decision panel uses the latest quarter at your settings."
+            },
+            {
+              "title": "Rent or buy? Your call",
+              "subtitle": "three signals then choose",
+              "body": "↗\nPrices are rising faster than rents\nPrice +11.0% vs rent +5.3% year on year.\n%\nBorrowing costs more than the yield\nGross yield 2.86% against 3.97% effective.\n$\nRenting costs more per month\nHK$25,122 buy vs HK$31,850 rent for 700 ft² · 2026-Q4.\nI'll buy\nMortgage ceiling, deposit, rate and DSR\nI'll rent\nMonthly rent cap and rent-to-income\nContinuing as a buyer. Your brief updates stages 2 and 3.",
+              "footer": "Descriptive signals, not advice. Monthly cost uses the latest district medians at your flat size."
+            }
+          ],
+          "table": [],
+          "shortlisted": "0",
+          "filters": {},
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 3
+          }
+        },
+        "explore": {
+          "url": "/explore?district=A&tenure=buy&compare=D&income=150000&deposit=50&rate=3.88&size=700&years=25",
+          "title": "HK Housing Atlas",
+          "header": "STAGE 2 · DISTRICT EXPLORER\nWhere can you afford to buy — and what do you give up?\nCompare all 18 districts on price, movement and yield under your mortgage ceiling, then pick an area.\nSale\nPrice YoY\nYield\n2018-Q1\n2018-Q2\n2018-Q3\n2018-Q4\n2019-Q1\n2019-Q2\n2019-Q3\n2019-Q4\n2020-Q1\n2020-Q2\n2020-Q3\n2020-Q4\n2021-Q1\n2021-Q2\n2021-Q3\n2021-Q4\n2022-Q1\n2022-Q2\n2022-Q3\n2022-Q4\n2023-Q1\n2023-Q2\n2023-Q3\n2023-Q4\n2024-Q1\n2024-Q2\n2024-Q3\n2024-Q4\n2025-Q1\n2025-Q2\n2025-Q3\n2025-Q4\n2026-Q1\n2026-Q2\n2026-Q3\n2026-Q4\nIn budget\nNext: shortlist in Central and Western\n→",
+          "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$150,000/mo\nFLAT SIZE\n700 ft²\nDEPOSIT\n50%\nMORTGAGE RATE\n3.88%\nDSR CAP\n50%\n40%\n50%\n60%\nLOAN TERM\n25 yrs\n10 years\n15 years\n20 years\n25 years\n30 years\n35 years\n40 years\nMaximum price\nHK$28.79M\nMonthly payment\nHK$75,000\nDSR at ceiling\n50%\nAfter +200 bp\nHK$91,660\nDISTRICT\n0 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL",
+          "kpis": [
+            {
+              "label": "HK MEDIAN · SALE $/FT²",
+              "value": "HK$13,778/ft²",
+              "delta": "2026-Q4 · median of 18 districts",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "SELECTED DISTRICT",
+              "value": "HK$21,461/ft²",
+              "delta": "Central and Western · rank #2",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "COMPARISON",
+              "value": "HK$22,350/ft²",
+              "delta": "Southern",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "WITHIN BUDGET",
+              "value": "18/18",
+              "delta": "buy ceiling HK$28,793,030",
+              "tone": "stat-delta pos"
+            },
+            {
+              "label": "SALE LISTINGS",
+              "value": "2,264",
+              "delta": "3,184 total in district",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "TRANSACTIONS",
+              "value": "247",
+              "delta": "26Q4 · selected district",
+              "tone": "stat-delta"
+            }
+          ],
+          "panels": [
+            {
+              "title": "Sale $/ft² map",
+              "subtitle": "2026-Q4 · all districts",
+              "body": "+\n−\n Leaflet | © OpenStreetMap contributors\nHK$9,659/ft²\nHK$22,350/ft²\nClick to select · grey = no data",
+              "footer": "Land-only 2001 boundaries; click a district to select or clear."
+            },
+            {
+              "title": "Most-traded estates",
+              "subtitle": "Central and Western · quarterly sale $/ft²",
+              "body": "",
+              "footer": "Q1–Q3 box · median · min–max · 5/5 shown."
+            },
+            {
+              "title": "Ranking",
+              "subtitle": "Sale $/ft²",
+              "body": "",
+              "footer": "Region colours: deep green Island · gold Kowloon · mid-green New Territories."
+            },
+            {
+              "title": "Can I afford to buy here?",
+              "subtitle": "700 ft² · ceiling HK$28,793,030",
+              "body": "",
+              "footer": "18 of 18 inside your ceiling at today's rate · dashed = +200 bp · click to select."
+            },
+            {
+              "title": "Gross yield",
+              "subtitle": "vs 18-district median · 2018 → 2026-Q4",
+              "body": "",
+              "footer": "12 × rent/ft² ÷ price/ft² · dashed = 18-district median."
+            },
+            {
+              "title": "Price trend",
+              "subtitle": "Sale $/ft² · 2018 → 2026-Q4",
+              "body": "",
+              "footer": "Central and Western vs Southern against the HK median."
+            }
+          ],
+          "table": [],
+          "shortlisted": "0",
+          "filters": {
+            "Quarter": "2026-Q4"
+          },
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 5
+          }
+        },
+        "shortlist": {
+          "url": "/shortlist?district=A&tenure=buy&compare=D&income=150000&deposit=50&rate=3.88&size=700&years=25",
+          "title": "HK Housing Atlas",
+          "header": "STAGE 3 · SHORTLIST\nWhich estates should you see — and what does your budget buy?\nNarrow Central and Western to a visit list, then check what your budget buys across current listings.\nAge: any\nAge <10\nAge 10–19\nAge 20–39\nAge 40+\nMTR: any\nMTR ≤5\nMTR ≤10\nMTR >10\nTxn ≥1\nTxn ≥3\nTxn ≥5\nTxn ≥10\nCap: auto 28.79M\nCap: 4M\nCap: 6M\nCap: 8M\nCap: 12M\nCap: none\nMethods & data\n→",
+          "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$150,000/mo\nFLAT SIZE\n700 ft²\nDEPOSIT\n50%\nMORTGAGE RATE\n3.88%\nDSR CAP\n50%\n40%\n50%\n60%\nLOAN TERM\n25 yrs\n10 years\n15 years\n20 years\n25 years\n30 years\n35 years\n40 years\nMaximum price\nHK$28.79M\nMonthly payment\nHK$75,000\nDSR at ceiling\n50%\nAfter +200 bp\nHK$91,660\nDISTRICT\n2 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL",
+          "kpis": [
+            {
+              "label": "ESTATES MATCHING",
+              "value": "11",
+              "delta": "Central and Western · 88 in district",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MEDIAN PRICE $/FT²",
+              "value": "HK$17,759/ft²",
+              "delta": "11 matching estates",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "CHEAPEST PRICE",
+              "value": "HK$13,128/ft²",
+              "delta": "HongWay Garden",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "BEST GROSS YIELD",
+              "value": "4.40%",
+              "delta": "Smithfield Terrace",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MEDIAN AGE",
+              "value": "30 yrs",
+              "delta": "11 of 11 state age",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MATCHING TRANSACTIONS",
+              "value": "54",
+              "delta": "latest quarter 2026-Q4",
+              "tone": "stat-delta"
+            }
+          ],
+          "panels": [
+            {
+              "title": "What your budget buys",
+              "subtitle": "Central and Western · 700 ft² · 34 outliers clipped",
+              "body": "",
+              "footer": "51% of 2253 listings in budget · asking median +15.8% vs transactions."
+            },
+            {
+              "title": "Shortlist table",
+              "subtitle": "11 rows · click to profile",
+              "body": "ESTATE\tDISTRICT\tPRICE/FT²\tYIELD\tAGE\tMTR\tTXN\nSmithfield Terrace\tCentral and Western\tHK$16,133\t4.40%\t40\t1\t9\t★\nHongWay Garden\tCentral and Western\tHK$13,128\t4.30%\t39\t3\t4\t★\nConnaught Garden\tCentral and Western\tHK$17,371\t3.90%\t41\t3\t4\t☆\nKo Nga Court\tCentral and Western\tHK$17,185\t3.80%\t32\t4\t5\t☆\nOne South Lane\tCentral and Western\tHK$26,615\t3.80%\t10\t1\t4\t☆\nUniversity Heights\tCentral and Western\tHK$17,660\t3.70%\t30\t5\t3\t☆\nQueen's Terrace\tCentral and Western\tHK$20,218\t3.60%\t24\t4\t6\t☆\nCentre Stage\tCentral and Western\tHK$22,162\t3.60%\t20\t8\t7\t☆\nManhattan Heights\tCentral and Western\tHK$22,524\t3.60%\t26\t5\t4\t☆\nGrandview Garden\tCentral and Western\tHK$17,759\t3.40%\t32\t9\t5\t☆\nThe Hudson\tCentral and Western\tHK$25,246\t3.30%\t10\t2\t3\t☆",
+              "footer": "Star an estate to keep it in your shortlist."
+            },
+            {
+              "title": "Estate profile",
+              "subtitle": "HongWay Garden · Central and Western",
+              "body": "PRICE $/FT²\nHK$13,128/ft²\nGROSS YIELD\n4.30%\nAGE\n39 yrs\nMTR WALK\n3 min\nUNITS\n412\nTRANSACTIONS\n4\nQuartile range\ndistrict median HK$21,461/ft²\nHK$2,612/ft²\nHK$18,442/ft²\nPrice at 700 ft² ≈ HK$9,189,600 — within your ceiling. Latest panel quarter 2026-Q4.",
+              "footer": "Quartile history 1996-04 → 2026-10 (123 quarters)."
+            }
+          ],
+          "table": [
+            [
+              "Smithfield Terrace",
+              "Central and Western",
+              "HK$16,133",
+              "4.40%",
+              "40",
+              "1",
+              "9",
+              "★"
+            ],
+            [
+              "HongWay Garden",
+              "Central and Western",
+              "HK$13,128",
+              "4.30%",
+              "39",
+              "3",
+              "4",
+              "★"
+            ],
+            [
+              "Connaught Garden",
+              "Central and Western",
+              "HK$17,371",
+              "3.90%",
+              "41",
+              "3",
+              "4",
+              "☆"
+            ],
+            [
+              "Ko Nga Court",
+              "Central and Western",
+              "HK$17,185",
+              "3.80%",
+              "32",
+              "4",
+              "5",
+              "☆"
+            ],
+            [
+              "One South Lane",
+              "Central and Western",
+              "HK$26,615",
+              "3.80%",
+              "10",
+              "1",
+              "4",
+              "☆"
+            ],
+            [
+              "University Heights",
+              "Central and Western",
+              "HK$17,660",
+              "3.70%",
+              "30",
+              "5",
+              "3",
+              "☆"
+            ],
+            [
+              "Queen's Terrace",
+              "Central and Western",
+              "HK$20,218",
+              "3.60%",
+              "24",
+              "4",
+              "6",
+              "☆"
+            ],
+            [
+              "Centre Stage",
+              "Central and Western",
+              "HK$22,162",
+              "3.60%",
+              "20",
+              "8",
+              "7",
+              "☆"
+            ],
+            [
+              "Manhattan Heights",
+              "Central and Western",
+              "HK$22,524",
+              "3.60%",
+              "26",
+              "5",
+              "4",
+              "☆"
+            ],
+            [
+              "Grandview Garden",
+              "Central and Western",
+              "HK$17,759",
+              "3.40%",
+              "32",
+              "9",
+              "5",
+              "☆"
+            ],
+            [
+              "The Hudson",
+              "Central and Western",
+              "HK$25,246",
+              "3.30%",
+              "10",
+              "2",
+              "3",
+              "☆"
+            ]
+          ],
+          "shortlisted": "2",
+          "filters": {
+            "Age band": "any",
+            "MTR walk band": "<=10",
+            "Minimum transactions": "3",
+            "Budget cap": "auto"
+          },
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 1
+          },
+          "visited": [
+            "Smithfield Terrace",
+            "HongWay Garden"
+          ],
+          "requestedFilters": {
+            "ageBand": "any",
+            "mtrBand": "<=10",
+            "minVolume": 3,
+            "sort": "yield",
+            "capChoice": "auto"
+          }
+        }
+      },
+      "errors": [],
+      "shots": [
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\stephen-buyer-01-home.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\stephen-buyer-02-market.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\stephen-buyer-03-explore.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\stephen-buyer-04-shortlist.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\stephen-buyer-05-profile.png"
+      ]
+    },
+    {
+      "id": "fernandes-renter",
+      "persona": {
+        "name": "Fernandes family",
+        "profile": "Renters, two children, HK$60k/mo, 600 ft² in Sha Tin, RTI 40%; age 20–39, MTR ≤10, txn ≥5, value sort",
+        "tenure": "rent",
+        "income": 60000,
+        "size": 600,
+        "district": "R"
+      },
+      "applied": {
+        "income": "60000",
+        "size": "600",
+        "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$60,000/mo\nFLAT SIZE\n600 ft²\nRENT-TO-INCOME CAP\n40%\n30%\n40%\n50%\nMaximum rent\nHK$24,000/mo\nRent-to-income\n40%\nBased on current estate rents only; modelled history is not used for budgets.\nDISTRICT\n0 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL"
+      },
+      "stages": {
+        "home": {
+          "url": "/",
+          "title": "HK Housing Atlas",
+          "header": "",
+          "rail": "",
+          "kpis": [],
+          "panels": [],
+          "table": [],
+          "shortlisted": null,
+          "filters": {},
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 0
+          }
+        },
+        "market": {
+          "url": "/market?tenure=rent&income=60000&size=600",
+          "title": "HK Housing Atlas",
+          "header": "STAGE 1 · MARKET PULSE\nShould you move now — and is it a buyer's or tenant's market?\nPrices and rents against each other, yields against mortgage rates, and the buy-versus-rent gap for the same flat. Choose a path to set the later stages.\n5y\n10y\nAll\nAll\nA\nB\nC\nD\nE\nNext: find your district\n→",
+          "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$60,000/mo\nFLAT SIZE\n600 ft²\nRENT-TO-INCOME CAP\n40%\n30%\n40%\n50%\nMaximum rent\nHK$24,000/mo\nRent-to-income\n40%\nBased on current estate rents only; modelled history is not used for budgets.\nDISTRICT\n0 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL",
+          "kpis": [
+            {
+              "label": "PRICE INDEX",
+              "value": "88.8",
+              "delta": "YoY +11.0% · Aug 26",
+              "tone": "stat-delta pos"
+            },
+            {
+              "label": "RENT INDEX",
+              "value": "109.2",
+              "delta": "YoY +5.3%",
+              "tone": "stat-delta pos"
+            },
+            {
+              "label": "GROSS YIELD",
+              "value": "2.86%",
+              "delta": "mean A–E · Aug 26",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "YIELD − MORTGAGE",
+              "value": "-1.11%",
+              "delta": "yield 2.86% vs 3.97%",
+              "tone": "stat-delta neg"
+            },
+            {
+              "label": "MEDIAN PAYMENT",
+              "value": "HK$21,269",
+              "delta": "500 ft² · 2025 (income year)",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MEDIAN RENT",
+              "value": "HK$21,456",
+              "delta": "500 ft² · 2025",
+              "tone": "stat-delta"
+            }
+          ],
+          "panels": [
+            {
+              "title": "Price and rent indices",
+              "subtitle": "Sept 16 – Aug 26 · 2019 = 100",
+              "body": "",
+              "footer": "6 policy and rate events marked; drag to zoom."
+            },
+            {
+              "title": "Yield vs effective mortgage rate",
+              "subtitle": "Gross yield · HIBOR+1.3 · BLR−2.5",
+              "body": "",
+              "footer": "Shaded band = gap between the yield and the H-plan proxy."
+            },
+            {
+              "title": "Buy vs rent, same flat",
+              "subtitle": "18-district median · 500 ft² · 2001–2025",
+              "body": "",
+              "footer": "Last crossover 2025 on the standard 70% loan benchmark; the decision panel uses the latest quarter at your settings."
+            },
+            {
+              "title": "Rent or buy? Your call",
+              "subtitle": "three signals then choose",
+              "body": "↗\nPrices are rising faster than rents\nPrice +11.0% vs rent +5.3% year on year.\n%\nBorrowing costs more than the yield\nGross yield 2.86% against 3.97% effective.\n$\nBuying costs more per month\nHK$28,298 buy vs HK$27,300 rent for 600 ft² · 2026-Q4.\nI'll buy\nMortgage ceiling, deposit, rate and DSR\nI'll rent\nMonthly rent cap and rent-to-income\nContinuing as a tenant. Your brief updates stages 2 and 3.",
+              "footer": "Descriptive signals, not advice. Monthly cost uses the latest district medians at your flat size."
+            }
+          ],
+          "table": [],
+          "shortlisted": "0",
+          "filters": {},
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 3
+          }
+        },
+        "explore": {
+          "url": "/explore?district=R&tenure=rent&compare=P&income=60000&size=600",
+          "title": "HK Housing Atlas",
+          "header": "STAGE 2 · DISTRICT EXPLORER\nWhere can you afford to rent — and what do you give up?\nCompare all 18 districts on rent, rent change and yield under your rent cap, then pick an area.\nRent\nRent YoY\nYield\n2018-Q1\n2018-Q2\n2018-Q3\n2018-Q4\n2019-Q1\n2019-Q2\n2019-Q3\n2019-Q4\n2020-Q1\n2020-Q2\n2020-Q3\n2020-Q4\n2021-Q1\n2021-Q2\n2021-Q3\n2021-Q4\n2022-Q1\n2022-Q2\n2022-Q3\n2022-Q4\n2023-Q1\n2023-Q2\n2023-Q3\n2023-Q4\n2024-Q1\n2024-Q2\n2024-Q3\n2024-Q4\n2025-Q1\n2025-Q2\n2025-Q3\n2025-Q4\n2026-Q1\n2026-Q2\n2026-Q3\n2026-Q4\nIn budget\nNext: shortlist in Sha Tin\n→",
+          "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$60,000/mo\nFLAT SIZE\n600 ft²\nRENT-TO-INCOME CAP\n40%\n30%\n40%\n50%\nMaximum rent\nHK$24,000/mo\nRent-to-income\n40%\nBased on current estate rents only; modelled history is not used for budgets.\nDISTRICT\n0 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL",
+          "kpis": [
+            {
+              "label": "HK MEDIAN · RENT $/FT²",
+              "value": "HK$46/ft²",
+              "delta": "2026-Q4 · median of 18 districts",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "SELECTED DISTRICT",
+              "value": "HK$47/ft²",
+              "delta": "Sha Tin · rank #9",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "COMPARISON",
+              "value": "HK$43/ft²",
+              "delta": "Tai Po",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "WITHIN BUDGET",
+              "value": "7/18",
+              "delta": "rent cap HK$24,000",
+              "tone": "stat-delta warn"
+            },
+            {
+              "label": "RENTAL LISTINGS",
+              "value": "130",
+              "delta": "490 total in district",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "TRANSACTIONS",
+              "value": "793",
+              "delta": "26Q4 · selected district",
+              "tone": "stat-delta"
+            }
+          ],
+          "panels": [
+            {
+              "title": "Rent $/ft² map",
+              "subtitle": "2026-Q4 · all districts",
+              "body": "+\n−\n Leaflet | © OpenStreetMap contributors\nHK$32/ft²\nHK$68/ft²\nClick to select · grey = no data",
+              "footer": "Land-only 2001 boundaries; click a district to select or clear."
+            },
+            {
+              "title": "Most-traded estates",
+              "subtitle": "Sha Tin · quarterly sale $/ft²",
+              "body": "",
+              "footer": "Q1–Q3 box · median · min–max · 5/5 shown."
+            },
+            {
+              "title": "Ranking",
+              "subtitle": "Rent $/ft²",
+              "body": "",
+              "footer": "Region colours: deep green Island · gold Kowloon · mid-green New Territories."
+            },
+            {
+              "title": "Can I afford to rent here?",
+              "subtitle": "600 ft² · cap 40%",
+              "body": "",
+              "footer": "7 of 18 districts are inside your rent cap. Click a district to select it."
+            },
+            {
+              "title": "Rent trend",
+              "subtitle": "Rent $/ft² + rent-to-income · 2018 → 2026-Q4",
+              "body": "",
+              "footer": "Bars (right axis) = 600 ft² rent ÷ HK$60,000/mo (Sha Tin); green under your 40% cap, amber to 100%, red above."
+            }
+          ],
+          "table": [],
+          "shortlisted": "0",
+          "filters": {
+            "Quarter": "2026-Q4"
+          },
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 4
+          }
+        },
+        "shortlist": {
+          "url": "/shortlist?district=R&tenure=rent&compare=P&income=60000&size=600",
+          "title": "HK Housing Atlas",
+          "header": "STAGE 3 · SHORTLIST\nWhich estates should you see — and what does your budget buy?\nNarrow Sha Tin to a visit list, then check what your rent buys across current listings.\nAge: any\nAge <10\nAge 10–19\nAge 20–39\nAge 40+\nMTR: any\nMTR ≤5\nMTR ≤10\nMTR >10\nTxn ≥1\nTxn ≥3\nTxn ≥5\nTxn ≥10\nCap: auto HK$24,000\nCap: HK$10k\nCap: HK$15k\nCap: HK$20k\nCap: none\nMethods & data\n→",
+          "rail": "PATH\n?\nBuy\nRent\nHOUSEHOLD INCOME\nHK$60,000/mo\nFLAT SIZE\n600 ft²\nRENT-TO-INCOME CAP\n40%\n30%\n40%\n50%\nMaximum rent\nHK$24,000/mo\nRent-to-income\n40%\nBased on current estate rents only; modelled history is not used for budgets.\nDISTRICT\n2 shortlisted\nAll Hong Kong\nCentral and Western\nEastern\nIslands\nKowloon City\nKwai Tsing\nKwun Tong\nNorth\nSai Kung\nSha Tin\nSham Shui Po\nSouthern\nTai Po\nTsuen Wan\nTuen Mun\nWan Chai\nWong Tai Sin\nYau Tsim Mong\nYuen Long\nReset brief\nSaved in the URL",
+          "kpis": [
+            {
+              "label": "ESTATES MATCHING",
+              "value": "3",
+              "delta": "Sha Tin · 125 in district",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MEDIAN RENT $/FT²",
+              "value": "HK$38/ft²",
+              "delta": "3 matching estates",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "CHEAPEST RENT",
+              "value": "HK$37/ft²",
+              "delta": "The Waterside",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "BEST GROSS YIELD",
+              "value": "4.00%",
+              "delta": "Monte Vista",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MEDIAN AGE",
+              "value": "26 yrs",
+              "delta": "3 of 3 state age",
+              "tone": "stat-delta"
+            },
+            {
+              "label": "MATCHING TRANSACTIONS",
+              "value": "29",
+              "delta": "latest quarter 2026-Q4",
+              "tone": "stat-delta"
+            }
+          ],
+          "panels": [
+            {
+              "title": "What your rent buys",
+              "subtitle": "Sha Tin · 600 ft² · 3 outliers clipped",
+              "body": "",
+              "footer": "5% of 130 listings in budget · current asking snapshot."
+            },
+            {
+              "title": "Shortlist table",
+              "subtitle": "3 rows · click to profile",
+              "body": "ESTATE\tDISTRICT\tRENT/FT²\tYIELD\tAGE\tMTR\tTXN\nThe Waterside\tSha Tin\tHK$37\t3.80%\t29\t6\t7\t★\nMonte Vista\tSha Tin\tHK$38\t4.00%\t26\t5\t13\t★\nOcean View\tSha Tin\tHK$40\t3.40%\t23\t8\t9\t☆",
+              "footer": "Star an estate to keep it in your shortlist."
+            },
+            {
+              "title": "Estate profile",
+              "subtitle": "Monte Vista · Sha Tin",
+              "body": "RENT $/FT²\nHK$38/ft²\nGROSS YIELD\n4.00%\nAGE\n26 yrs\nMTR WALK\n5 min\nUNITS\n1,606\nTRANSACTIONS\n13\nDistrict rent distribution\n130 rental listings\nHK$33/ft²\nHK$59/ft²\nMonthly rent at 600 ft² ≈ HK$22,800 — within your rent cap. Latest panel quarter 2026-Q4.",
+              "footer": "District rent distribution from 130 current rental listings."
+            }
+          ],
+          "table": [
+            [
+              "The Waterside",
+              "Sha Tin",
+              "HK$37",
+              "3.80%",
+              "29",
+              "6",
+              "7",
+              "★"
+            ],
+            [
+              "Monte Vista",
+              "Sha Tin",
+              "HK$38",
+              "4.00%",
+              "26",
+              "5",
+              "13",
+              "★"
+            ],
+            [
+              "Ocean View",
+              "Sha Tin",
+              "HK$40",
+              "3.40%",
+              "23",
+              "8",
+              "9",
+              "☆"
+            ]
+          ],
+          "shortlisted": "2",
+          "filters": {
+            "Age band": "20-39",
+            "MTR walk band": "<=10",
+            "Minimum transactions": "5",
+            "Budget cap": "auto"
+          },
+          "layout": {
+            "stageScrollHeight": 852,
+            "stageClientHeight": 852,
+            "docScrollHeight": 900,
+            "innerHeight": 900,
+            "scrollWidth": 1440,
+            "innerWidth": 1440,
+            "canvases": 1
+          },
+          "visited": [
+            "The Waterside",
+            "Monte Vista"
+          ],
+          "requestedFilters": {
+            "ageBand": "20-39",
+            "mtrBand": "<=10",
+            "minVolume": 5,
+            "sort": "value",
+            "capChoice": "auto"
+          }
+        }
+      },
+      "errors": [],
+      "shots": [
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\fernandes-renter-01-home.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\fernandes-renter-02-market.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\fernandes-renter-03-explore.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\fernandes-renter-04-shortlist.png",
+        "C:\\Users\\micha\\Desktop\\dsh\\visualProject\\docs\\app-report\\fernandes-renter-05-profile.png"
+      ]
+    }
+  ]
+}

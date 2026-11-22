@@ -1,0 +1,597 @@
+{
+ "source": "Wikipedia 'List of MTR stations' + Wikidata P625 (CC0)",
+ "attribution": "Wikipedia contributors, Wikidata (CC0); station names from the MTR system",
+ "fetched_at": "2026-11-21T16:56:31Z",
+ "stations": [
+  {
+   "name": "Admiralty",
+   "article": "Admiralty station (MTR)",
+   "lat": 22.2788,
+   "lon": 114.1646
+  },
+  {
+   "name": "Airport",
+   "article": "Airport station (MTR)",
+   "lat": 22.316,
+   "lon": 113.9366
+  },
+  {
+   "name": "AsiaWorld–Expo",
+   "article": "AsiaWorld–Expo station",
+   "lat": 22.3218,
+   "lon": 113.9412
+  },
+  {
+   "name": "Austin",
+   "article": "Austin station (MTR)",
+   "lat": 22.303625,
+   "lon": 114.166767
+  },
+  {
+   "name": "Causeway Bay",
+   "article": "Causeway Bay station",
+   "lat": 22.2802,
+   "lon": 114.1835
+  },
+  {
+   "name": "Central",
+   "article": "Central station (MTR)",
+   "lat": 22.282171,
+   "lon": 114.157825
+  },
+  {
+   "name": "Chai Wan",
+   "article": "Chai Wan station",
+   "lat": 22.2644,
+   "lon": 114.2368
+  },
+  {
+   "name": "Che Kung Temple",
+   "article": "Che Kung Temple station",
+   "lat": 22.3748,
+   "lon": 114.1861
+  },
+  {
+   "name": "Cheung Sha Wan",
+   "article": "Cheung Sha Wan station",
+   "lat": 22.3354,
+   "lon": 114.1563
+  },
+  {
+   "name": "Choi Hung",
+   "article": "Choi Hung station",
+   "lat": 22.3348,
+   "lon": 114.2089
+  },
+  {
+   "name": "City One",
+   "article": "City One station",
+   "lat": 22.3828,
+   "lon": 114.2035
+  },
+  {
+   "name": "Diamond Hill",
+   "article": "Diamond Hill station",
+   "lat": 22.3401,
+   "lon": 114.2016
+  },
+  {
+   "name": "Disneyland Resort",
+   "article": "Disneyland Resort station",
+   "lat": 22.3155,
+   "lon": 114.0451
+  },
+  {
+   "name": "East Tsim Sha Tsui",
+   "article": "East Tsim Sha Tsui station",
+   "lat": 22.2953,
+   "lon": 114.1742
+  },
+  {
+   "name": "Exhibition Centre",
+   "article": "Exhibition Centre station (MTR)",
+   "lat": 22.2818,
+   "lon": 114.1754
+  },
+  {
+   "name": "Fanling",
+   "article": "Fanling station",
+   "lat": 22.4921,
+   "lon": 114.1387
+  },
+  {
+   "name": "Fo Tan",
+   "article": "Fo Tan station",
+   "lat": 22.3953,
+   "lon": 114.1982
+  },
+  {
+   "name": "Fortress Hill",
+   "article": "Fortress Hill station",
+   "lat": 22.2881,
+   "lon": 114.1936
+  },
+  {
+   "name": "HKU",
+   "article": "HKU station",
+   "lat": 22.2841,
+   "lon": 114.136
+  },
+  {
+   "name": "Hang Hau",
+   "article": "Hang Hau station",
+   "lat": 22.3156,
+   "lon": 114.2644
+  },
+  {
+   "name": "Heng Fa Chuen",
+   "article": "Heng Fa Chuen station",
+   "lat": 22.2769,
+   "lon": 114.2398
+  },
+  {
+   "name": "Heng On",
+   "article": "Heng On station",
+   "lat": 22.4174,
+   "lon": 114.2258
+  },
+  {
+   "name": "Hin Keng",
+   "article": "Hin Keng station",
+   "lat": 22.364,
+   "lon": 114.171
+  },
+  {
+   "name": "Ho Man Tin",
+   "article": "Ho Man Tin station",
+   "lat": 22.3093,
+   "lon": 114.183
+  },
+  {
+   "name": "Hong Kong",
+   "article": "Hong Kong station",
+   "lat": 22.2848,
+   "lon": 114.158
+  },
+  {
+   "name": "Hung Hom",
+   "article": "Hung Hom station",
+   "lat": 22.3029,
+   "lon": 114.1816
+  },
+  {
+   "name": "Jordan",
+   "article": "Jordan station",
+   "lat": 22.3049,
+   "lon": 114.1718
+  },
+  {
+   "name": "Kai Tak",
+   "article": "Kai Tak station",
+   "lat": 22.3305,
+   "lon": 114.199
+  },
+  {
+   "name": "Kam Sheung Road",
+   "article": "Kam Sheung Road station",
+   "lat": 22.434789,
+   "lon": 114.0635
+  },
+  {
+   "name": "Kennedy Town",
+   "article": "Kennedy Town station",
+   "lat": 22.2812,
+   "lon": 114.129
+  },
+  {
+   "name": "Kowloon",
+   "article": "Kowloon station (MTR)",
+   "lat": 22.3049,
+   "lon": 114.1615
+  },
+  {
+   "name": "Kowloon Bay",
+   "article": "Kowloon Bay station",
+   "lat": 22.3235,
+   "lon": 114.2141
+  },
+  {
+   "name": "Kowloon Tong",
+   "article": "Kowloon Tong station",
+   "lat": 22.336786,
+   "lon": 114.177542
+  },
+  {
+   "name": "Kwai Fong",
+   "article": "Kwai Fong station",
+   "lat": 22.3569,
+   "lon": 114.1279
+  },
+  {
+   "name": "Kwai Hing",
+   "article": "Kwai Hing station",
+   "lat": 22.3632,
+   "lon": 114.1312
+  },
+  {
+   "name": "Kwun Tong",
+   "article": "Kwun Tong station",
+   "lat": 22.3121,
+   "lon": 114.2265
+  },
+  {
+   "name": "LOHAS Park",
+   "article": "LOHAS Park station",
+   "lat": 22.2957,
+   "lon": 114.2689
+  },
+  {
+   "name": "Lai Chi Kok",
+   "article": "Lai Chi Kok station",
+   "lat": 22.3373,
+   "lon": 114.1482
+  },
+  {
+   "name": "Lai King",
+   "article": "Lai King station",
+   "lat": 22.3484,
+   "lon": 114.1261
+  },
+  {
+   "name": "Lam Tin",
+   "article": "Lam Tin station",
+   "lat": 22.3064,
+   "lon": 114.2331
+  },
+  {
+   "name": "Lei Tung",
+   "article": "Lei Tung station",
+   "lat": 22.2421,
+   "lon": 114.1562
+  },
+  {
+   "name": "Lo Wu",
+   "article": "Lo Wu station",
+   "lat": 22.5283,
+   "lon": 114.1134
+  },
+  {
+   "name": "Lok Fu",
+   "article": "Lok Fu station",
+   "lat": 22.338,
+   "lon": 114.1871
+  },
+  {
+   "name": "Lok Ma Chau",
+   "article": "Lok Ma Chau station",
+   "lat": 22.5144,
+   "lon": 114.0657
+  },
+  {
+   "name": "Long Ping",
+   "article": "Long Ping station",
+   "lat": 22.447594,
+   "lon": 114.0256
+  },
+  {
+   "name": "Ma On Shan",
+   "article": "Ma On Shan station",
+   "lat": 22.4247,
+   "lon": 114.2316
+  },
+  {
+   "name": "Mei Foo",
+   "article": "Mei Foo station",
+   "lat": 22.338,
+   "lon": 114.139028
+  },
+  {
+   "name": "Mong Kok",
+   "article": "Mong Kok station",
+   "lat": 22.31925,
+   "lon": 114.169361
+  },
+  {
+   "name": "Mong Kok East",
+   "article": "Mong Kok East station",
+   "lat": 22.3222,
+   "lon": 114.1728
+  },
+  {
+   "name": "Nam Cheong",
+   "article": "Nam Cheong station",
+   "lat": 22.326497,
+   "lon": 114.153089
+  },
+  {
+   "name": "Ngau Tau Kok",
+   "article": "Ngau Tau Kok station",
+   "lat": 22.315457,
+   "lon": 114.21901
+  },
+  {
+   "name": "North Point",
+   "article": "North Point station",
+   "lat": 22.2909,
+   "lon": 114.2007
+  },
+  {
+   "name": "Ocean Park",
+   "article": "Ocean Park station",
+   "lat": 22.2486,
+   "lon": 114.174
+  },
+  {
+   "name": "Olympic",
+   "article": "Olympic station",
+   "lat": 22.3178,
+   "lon": 114.1602
+  },
+  {
+   "name": "Po Lam",
+   "article": "Po Lam station",
+   "lat": 22.3224,
+   "lon": 114.258
+  },
+  {
+   "name": "Prince Edward",
+   "article": "Prince Edward station",
+   "lat": 22.3245,
+   "lon": 114.1683
+  },
+  {
+   "name": "Quarry Bay",
+   "article": "Quarry Bay station",
+   "lat": 22.2878,
+   "lon": 114.2096
+  },
+  {
+   "name": "Racecourse",
+   "article": "Racecourse station (MTR)",
+   "lat": 22.4004,
+   "lon": 114.2029
+  },
+  {
+   "name": "Sai Wan Ho",
+   "article": "Sai Wan Ho station",
+   "lat": 22.2816,
+   "lon": 114.2224
+  },
+  {
+   "name": "Sai Ying Pun",
+   "article": "Sai Ying Pun station",
+   "lat": 22.2856,
+   "lon": 114.143
+  },
+  {
+   "name": "Sha Tin",
+   "article": "Sha Tin station",
+   "lat": 22.3825,
+   "lon": 114.1875
+  },
+  {
+   "name": "Sha Tin Wai",
+   "article": "Sha Tin Wai station",
+   "lat": 22.3771,
+   "lon": 114.195
+  },
+  {
+   "name": "Sham Shui Po",
+   "article": "Sham Shui Po station",
+   "lat": 22.3307,
+   "lon": 114.1623
+  },
+  {
+   "name": "Shau Kei Wan",
+   "article": "Shau Kei Wan station",
+   "lat": 22.2789,
+   "lon": 114.2289
+  },
+  {
+   "name": "Shek Kip Mei",
+   "article": "Shek Kip Mei station",
+   "lat": 22.332025,
+   "lon": 114.168889
+  },
+  {
+   "name": "Shek Mun",
+   "article": "Shek Mun station",
+   "lat": 22.3877,
+   "lon": 114.2083
+  },
+  {
+   "name": "Sheung Shui",
+   "article": "Sheung Shui station",
+   "lat": 22.5012,
+   "lon": 114.128
+  },
+  {
+   "name": "Sheung Wan",
+   "article": "Sheung Wan station",
+   "lat": 22.2862,
+   "lon": 114.1518
+  },
+  {
+   "name": "Siu Hong",
+   "article": "Siu Hong station",
+   "lat": 22.412414,
+   "lon": 113.978611
+  },
+  {
+   "name": "South Horizons",
+   "article": "South Horizons station",
+   "lat": 22.2425,
+   "lon": 114.1491
+  },
+  {
+   "name": "Sung Wong Toi",
+   "article": "Sung Wong Toi station",
+   "lat": 22.3258,
+   "lon": 114.191
+  },
+  {
+   "name": "Sunny Bay",
+   "article": "Sunny Bay station",
+   "lat": 22.3318,
+   "lon": 114.0288
+  },
+  {
+   "name": "Tai Koo",
+   "article": "Tai Koo station",
+   "lat": 22.2846,
+   "lon": 114.2161
+  },
+  {
+   "name": "Tai Po Market",
+   "article": "Tai Po Market station",
+   "lat": 22.4446,
+   "lon": 114.1706
+  },
+  {
+   "name": "Tai Shui Hang",
+   "article": "Tai Shui Hang station",
+   "lat": 22.4088,
+   "lon": 114.223
+  },
+  {
+   "name": "Tai Wai",
+   "article": "Tai Wai station",
+   "lat": 22.3731,
+   "lon": 114.1786
+  },
+  {
+   "name": "Tai Wo",
+   "article": "Tai Wo station",
+   "lat": 22.4511,
+   "lon": 114.1611
+  },
+  {
+   "name": "Tai Wo Hau",
+   "article": "Tai Wo Hau station",
+   "lat": 22.3708,
+   "lon": 114.125
+  },
+  {
+   "name": "Tin Hau",
+   "article": "Tin Hau station",
+   "lat": 22.2827,
+   "lon": 114.1917
+  },
+  {
+   "name": "Tin Shui Wai",
+   "article": "Tin Shui Wai station",
+   "lat": 22.4481,
+   "lon": 114.0048
+  },
+  {
+   "name": "Tiu Keng Leng",
+   "article": "Tiu Keng Leng station",
+   "lat": 22.3041,
+   "lon": 114.2524
+  },
+  {
+   "name": "To Kwa Wan",
+   "article": "To Kwa Wan station",
+   "lat": 22.3172,
+   "lon": 114.188
+  },
+  {
+   "name": "Tseung Kwan O",
+   "article": "Tseung Kwan O station",
+   "lat": 22.3074,
+   "lon": 114.26
+  },
+  {
+   "name": "Tsim Sha Tsui",
+   "article": "Tsim Sha Tsui station",
+   "lat": 22.2973,
+   "lon": 114.1722
+  },
+  {
+   "name": "Tsing Yi",
+   "article": "Tsing Yi station",
+   "lat": 22.3584,
+   "lon": 114.107
+  },
+  {
+   "name": "Tsuen Wan",
+   "article": "Tsuen Wan station",
+   "lat": 22.3736,
+   "lon": 114.1178
+  },
+  {
+   "name": "Tsuen Wan West",
+   "article": "Tsuen Wan West station",
+   "lat": 22.3682,
+   "lon": 114.1098
+  },
+  {
+   "name": "Tuen Mun",
+   "article": "Tuen Mun station",
+   "lat": 22.3941,
+   "lon": 113.973194
+  },
+  {
+   "name": "Tung Chung",
+   "article": "Tung Chung station",
+   "lat": 22.2893,
+   "lon": 113.9416
+  },
+  {
+   "name": "University",
+   "article": "University station (MTR)",
+   "lat": 22.4134,
+   "lon": 114.2102
+  },
+  {
+   "name": "Wan Chai",
+   "article": "Wan Chai station",
+   "lat": 22.2773,
+   "lon": 114.1728
+  },
+  {
+   "name": "Whampoa",
+   "article": "Whampoa station",
+   "lat": 22.305,
+   "lon": 114.19
+  },
+  {
+   "name": "Wong Chuk Hang",
+   "article": "Wong Chuk Hang station",
+   "lat": 22.248,
+   "lon": 114.168
+  },
+  {
+   "name": "Wong Tai Sin",
+   "article": "Wong Tai Sin station",
+   "lat": 22.3417,
+   "lon": 114.1939
+  },
+  {
+   "name": "Wu Kai Sha",
+   "article": "Wu Kai Sha station",
+   "lat": 22.4291,
+   "lon": 114.2438
+  },
+  {
+   "name": "Yau Ma Tei",
+   "article": "Yau Ma Tei station",
+   "lat": 22.3128,
+   "lon": 114.170694
+  },
+  {
+   "name": "Yau Tong",
+   "article": "Yau Tong station",
+   "lat": 22.2979,
+   "lon": 114.2371
+  },
+  {
+   "name": "Yuen Long",
+   "article": "Yuen Long station",
+   "lat": 22.4462,
+   "lon": 114.0355
+  }
+ ],
+ "entrances": [],
+ "note": "Station centroids only; OSM entrance nodes were not retrievable."
+}

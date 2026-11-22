@@ -1,0 +1,13 @@
+{
+  "name": "hk-housing-atlas-persona-run",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Drive the HK Housing Atlas UI through scripted buyer and tenant personas",
+  "type": "commonjs",
+  "scripts": {
+    "run": "node drive.cjs scenarios/two-personas.json"
+  },
+  "dependencies": {
+    "puppeteer-core": "23.11.1"
+  }
+}

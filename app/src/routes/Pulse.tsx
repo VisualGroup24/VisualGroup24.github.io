@@ -123,7 +123,14 @@ export default function Pulse() {
       (event) => (!startMonth || event.month >= startMonth) && event.month <= latest.month,
     );
 
-    const buyRent: BuyRentPoint[] = districts.data ? buyVsRentSeries(districts.data.affordability) : [];
+    const buyRent: BuyRentPoint[] = districts.data
+      ? buyVsRentSeries(districts.data.affordability, {
+          flatSize,
+          depositPct,
+          ratePct: mortgageRate,
+          years: loanYears,
+        })
+      : [];
     const crossover = latestCrossover(buyRent);
     const latestYear = buyRent.length ? buyRent[buyRent.length - 1] : null;
 
@@ -273,8 +280,8 @@ export default function Pulse() {
           type: "line",
           data: priceWindow.map((point) => Number(point.value.toFixed(1))),
           showSymbol: false,
-          lineStyle: { width: 1.8, color: theme.teal },
-          itemStyle: { color: theme.teal },
+          lineStyle: { width: 1.8, color: theme.rtiOk },
+          itemStyle: { color: theme.rtiOk },
           markLine: {
             silent: true,
             symbol: ["none", "none"],
@@ -303,8 +310,8 @@ export default function Pulse() {
           }),
           showSymbol: false,
           connectNulls: true,
-          lineStyle: { width: 1.5, color: theme.amber },
-          itemStyle: { color: theme.amber },
+          lineStyle: { width: 1.5, color: theme.rose },
+          itemStyle: { color: theme.rose },
         },
       ],
     };
@@ -356,8 +363,8 @@ export default function Pulse() {
           type: "line",
           data: spread.map((point) => Number(point.yieldPct.toFixed(2))),
           showSymbol: false,
-          lineStyle: { width: 1.8, color: theme.teal },
-          itemStyle: { color: theme.teal },
+          lineStyle: { width: 1.8, color: theme.rtiOk },
+          itemStyle: { color: theme.rtiOk },
         },
         {
           name: "H-plan rate",
@@ -379,6 +386,9 @@ export default function Pulse() {
       ],
     };
 
+    const buyRentFirst = buyRent.length ? buyRent[0].year : 2001;
+    const buyRentLast = buyRent.length ? buyRent[buyRent.length - 1].year : 2025;
+
     const buyRentOption: Record<string, unknown> = {
       ...base,
       grid: gridOf({ top: 18, bottom: 0, left: 2, right: 10 }),
@@ -386,13 +396,34 @@ export default function Pulse() {
       tooltip: {
         ...(base.tooltip as object),
         trigger: "axis",
-        valueFormatter: (value: number) => fmtMoney(Number(value)),
+        formatter: (params: unknown) => {
+          const items = (Array.isArray(params) ? params : [params]) as Array<{
+            marker?: string;
+            seriesName?: string;
+            value?: [number, number];
+          }>;
+          if (!items.length) return "";
+          const year = Math.round(Number(items[0].value?.[0] ?? 0));
+          const rows = items
+            .map(
+              (item) =>
+                `${item.marker ?? ""}${item.seriesName}: ${fmtMoney(Number(item.value?.[1] ?? 0))}`,
+            )
+            .join("<br/>");
+          return `<strong>${year}</strong><br/>${rows}`;
+        },
       },
+      // A value axis (not a category axis) so the crossover rail can sit at the
+      // interpolated intersection rather than snapping to the following year.
       xAxis: {
-        type: "category",
-        data: buyRent.map((point) => String(point.year)),
-        boundaryGap: false,
-        axisLabel: axisLabelStyle(theme, { interval: labelInterval(buyRent.length, 8) }),
+        type: "value",
+        min: buyRentFirst,
+        max: buyRentLast,
+        interval: 4,
+        splitLine: { show: false },
+        axisLabel: axisLabelStyle(theme, {
+          formatter: (value: number) => String(Math.round(value)),
+        }),
       },
       yAxis: {
         type: "value",
@@ -406,34 +437,35 @@ export default function Pulse() {
         {
           name: "Monthly rent",
           type: "line",
-          data: buyRent.map((point) => Math.round(point.rent)),
+          data: buyRent.map((point) => [point.year, Math.round(point.rent)]),
           showSymbol: false,
-          lineStyle: { width: 1.7, color: theme.teal },
-          itemStyle: { color: theme.teal },
+          lineStyle: { width: 1.7, color: theme.rtiOk },
+          itemStyle: { color: theme.rtiOk },
           areaStyle: { color: theme.tealFill, opacity: 0.35 },
         },
         {
           name: "Mortgage payment",
           type: "line",
-          data: buyRent.map((point) => Math.round(point.payment)),
+          data: buyRent.map((point) => [point.year, Math.round(point.payment)]),
           showSymbol: false,
           lineStyle: { width: 1.7, color: theme.rose },
           itemStyle: { color: theme.rose },
-          markLine: crossover.year
-            ? {
-                silent: true,
-                symbol: ["none", "none"],
-                lineStyle: { color: theme.amber, width: 1, type: "dashed" },
-                label: {
-                  show: true,
-                  position: "insideEndTop",
-                  fontSize: 7.5,
-                  color: theme.amber,
-                  formatter: `crossover ${crossover.year}`,
-                },
-                data: [{ xAxis: String(crossover.year) }],
-              }
-            : undefined,
+          markLine:
+            crossover.at !== null
+              ? {
+                  silent: true,
+                  symbol: ["none", "none"],
+                  lineStyle: { color: theme.slate, width: 1, type: "dashed" },
+                  label: {
+                    show: true,
+                    position: "insideEndTop",
+                    fontSize: 7.5,
+                    color: theme.slate,
+                    formatter: `crossover ${crossover.year}`,
+                  },
+                  data: [{ xAxis: crossover.at }],
+                }
+              : undefined,
         },
       ],
     };
@@ -480,26 +512,29 @@ export default function Pulse() {
       {
         label: "Median payment",
         value: latestYear ? fmtMoney(latestYear.payment) : "—",
-        delta: latestYear ? `500 ft² · ${latestYear.year} (income year)` : "18-district median",
+        delta: latestYear ? `${flatSize} ft² · ${latestYear.year} (income year)` : "18-district median",
       },
       {
         label: "Median rent",
         value: latestYear ? fmtMoney(latestYear.rent) : "—",
-        delta: latestYear ? `500 ft² · ${latestYear.year}` : "18-district median",
+        delta: latestYear ? `${flatSize} ft² · ${latestYear.year}` : "18-district median",
       },
     ] satisfies StatItem[];
-  }, [model, propertyClass]);
+  }, [model, propertyClass, flatSize]);
 
   const loading = market.loading || districts.loading;
   const error = market.error ?? districts.error;
   const startLabel = model?.startMonth ? shortMonth(model.startMonth) : "1993";
   const endLabel = model?.endMonth ? shortMonth(model.endMonth) : "";
+  const buyRentSpan = model?.buyRent.length
+    ? `${model.buyRent[0].year}–${model.buyRent[model.buyRent.length - 1].year}`
+    : "2001–2025";
 
   return (
     <>
       <StageHeader
         eyebrow="Stage 1 · Market pulse"
-        title="Should you move now — and is it a buyer's or tenant's market?"
+        title="Do you want to be a buyer or a tenant?"
         question="Prices and rents against each other, yields against mortgage rates, and the buy-versus-rent gap for the same flat. Choose a path to set the later stages."
         actions={
           <>
@@ -528,13 +563,13 @@ export default function Pulse() {
         <BentoRow cols="minmax(0, 58fr) minmax(0, 42fr)">
           <Panel
             title="Price and rent indices"
-            subtitle={`${startLabel} – ${endLabel} · 2019 = 100`}
+            subtitle={`2019 = 100`}
             noteId="pulse-indices"
             loading={market.loading}
             error={market.error}
             empty={!options}
             emptyMessage="No RVD series for this class."
-            footer={`${model?.events.length ?? 0} policy and rate events marked; drag to zoom.`}
+            footer={`${model?.events.length ?? 0} major policy or rate events impacting the housing market are marked with dashed lines.`}
           >
             {options ? <Chart option={options.priceOption} ariaLabel="RVD price and rent indices" /> : null}
           </Panel>
@@ -555,30 +590,30 @@ export default function Pulse() {
         <BentoRow cols="minmax(0, 58fr) minmax(0, 42fr)">
           <Panel
             title="Buy vs rent, same flat"
-            subtitle="18-district median · 500 ft² · 2001–2025"
+            subtitle={`18-district median, rent and mortgage payment computed based on your input in the left brief rail`}
             noteId="pulse-buy-rent"
             loading={loading}
             empty={!options || !model?.buyRent.length}
             emptyMessage="Affordability series unavailable."
             footer={
               model?.crossover.year
-                ? `Last crossover ${model.crossover.year} on the standard 70% loan benchmark; the decision panel uses the latest quarter at your settings.`
-                : "Median monthly rent and mortgage payment for a standard 500 ft² flat."
+                ? `Last crossover ${model.crossover.year} at ${flatSize} ft² · ${depositPct}% deposit · ${loanYears}-yr loan at ${mortgageRate}%.`
+                : `Median rent and payment at ${flatSize} ft² · ${depositPct}% deposit · ${loanYears}-yr loan at ${mortgageRate}%.`
             }
           >
             {options ? <Chart option={options.buyRentOption} ariaLabel="Buy versus rent monthly cost" /> : null}
           </Panel>
 
           <Panel
-            title="Rent or buy? Your call"
-            subtitle="three signals then choose"
+            title="Buy or Rent?"
+            subtitle="choose a path to continue"
             noteId="pulse-decision"
             loading={loading}
             error={error}
             empty={!model}
             emptyMessage="Waiting for the market series."
             padded
-            footer="Descriptive signals, not advice. Monthly cost uses the latest district medians at your flat size."
+            footer="Monthly cost uses the latest district medians at your flat size."
           >
             {model ? (
               <div className="decision">
@@ -599,7 +634,7 @@ export default function Pulse() {
                 <p className="decision-foot">
                   {tenure
                     ? `Continuing as a ${tenure === "rent" ? "tenant" : "buyer"}. Your brief updates stages 2 and 3.`
-                    : "Buy is shown in stages 2 and 3 until you choose a path."}
+                    : "Choose rent or buy here or in the left brief rail. If you don't choose, the default would be the buy view. "}
                 </p>
               </div>
             ) : null}

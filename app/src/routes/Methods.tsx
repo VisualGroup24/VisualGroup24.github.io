@@ -29,12 +29,12 @@ const SOURCES = [
   },
   {
     name: "geohk / census2001",
-    what: "Land-only district geometry used to remove sea from the HAD boundaries. Coastline vintage is 2001.",
+    what: "District geometry used in choropleths.",
     href: "https://github.com/hupili/geohk",
   },
   {
     name: "Squarefoot (28Hse group)",
-    what: "Current sale/rent listings and estate-level quarterly price and rent series; derived statistics only.",
+    what: "Current sale/rent listings and estate-level quarterly price and rent series.",
     href: "https://www.squarefoot.com.hk/",
   },
 ];
@@ -67,9 +67,7 @@ export default function Methods() {
           <p className="stage-eyebrow">Reference</p>
           <h1>Methods &amp; data</h1>
           <p className="lead">
-            How every figure in the journey is computed, where it comes from, and what it cannot tell
-            you. The app reads a static snapshot; nothing here is an estimate of your own mortgage
-            offer or a valuation.
+            How every figure in the journey is computed and where it comes from.
           </p>
         </div>
         <div className="flex gap-2">
@@ -98,17 +96,7 @@ export default function Methods() {
           </ul>
           <p className="hint mt-2">
             Stage 1 offers the rent-or-buy choice. That choice changes the budgets, metrics, KPIs and
-            profiles of stages 2 and 3, which stay open and show the buy path until you choose. The
-            brief (tenure, income, deposit or rent cap, flat size and district) is shared and encoded
-            in the URL.
-          </p>
-          <p className="hint mt-2">
-            URL keys: <code>tenure</code> (<code>buy</code> or <code>rent</code>),{" "}
-            <code>district</code>, <code>compare</code>, <code>class</code>, <code>income</code>,{" "}
-            <code>deposit</code>, <code>rate</code>, <code>size</code>, <code>years</code>,{" "}
-            <code>dsr</code>, <code>rti</code>. Legacy <code>tenure=sale</code> is accepted as{" "}
-            <code>buy</code>. Old <code>/budget</code> and <code>/decide</code> links redirect into the
-            new stages.
+            profiles of stages 2 and 3, which stay open and show the buy path until you choose. 
           </p>
         </section>
 
@@ -136,8 +124,6 @@ export default function Methods() {
           </div>
           <p className="hint mt-2">
             Stamp duty, legal fees, agency fees, management fees and vacancy are excluded throughout.
-            Affordability uses household income and a standard 500 ft² flat, not buyer income or the
-            actual unit.
           </p>
         </section>
 
@@ -208,9 +194,7 @@ export default function Methods() {
               “What your budget buys” and the tenant rent distribution use the pipeline’s listing-level
               snapshot: saleable area, asking $/ft², district and tenure for 13,431 complete listings.
             </li>
-            <li>It is a current asking snapshot, not a transaction record and not a random sample.</li>
             <li>Scatter axes are clipped at the 99th percentile; the reachable share is computed before clipping.</li>
-            <li>No pricing model or dimension reduction is fitted; the records are used as they are.</li>
           </ul>
         </section>
       </div>
@@ -233,33 +217,26 @@ export default function Methods() {
         <h2>Limitations</h2>
         <ul className="method-list">
           <li>
-            The crawl is a current snapshot, not a ten-year listing panel. Long-run series come from
-            RVD and the estate quarterly charts.
+            The crawl is a snapshot of <Link to="https://www.squarefoot.com.hk/" className="drawer-link">Squarefoot</Link> as of Sept 2026, 
+            so we don't have historical rental listings, and data for some districts are sparse. Long-run series come from
+            HK government sources, which is at district granularity.
           </li>
           <li>
-            District price series are estate-based, not a random sample of the housing stock; coverage
-            varies by district and small cells are suppressed.
+            Listing prices are asking prices and sit above transactions. 
           </li>
-          <li>
-            Rent history before the latest quarter is modelled from the RVD rental index, not observed.
-            Rent budgets use current estate rents only.
-          </li>
-          <li>
-            Listing prices are asking prices and sit above transactions. Transactions are used for
-            trend and yield calculations wherever available.
-          </li>
-          <li>
-            Estate coordinates are unavailable, so estates are compared with scatter plots rather than
-            a map. Estate panels can be volatile when the estate mix changes.
-          </li>
-          <li>The map uses a land-only 2001 coastline; reclamation after 2001 is not represented.</li>
           <li>Relationships shown are associations. Nothing here is a causal estimate or investment advice.</li>
         </ul>
       </section>
 
       <p className="hint">
-        Built from RVD, HKMA, C&amp;SD, Land Registry, HAD and derived Squarefoot data. Data remains
-        subject to each provider's terms; Squarefoot-derived figures are aggregated and anonymised.
+        <span>
+          Data sources: <Link to="https://www.rvd.gov.hk/en/publications/property_market_statistics.html" className="drawer-link">RVD</Link>, 
+          <Link to="https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/monthly-statistical-bulletin/" className="drawer-link">HKMA</Link>, 
+          <Link to="https://www.censtatd.gov.hk/en/web_table.html?id=130-06806" className="drawer-link">C&amp;SD</Link>, 
+          <Link to="https://data.gov.hk/en-data/dataset/hk-lr-data4-landreg" className="drawer-link">Land Registry</Link>, 
+          <Link to="https://data.gov.hk/en-data/dataset/hk-had-json1-hong-kong-administrative-boundaries" className="drawer-link">HAD</Link> 
+          , and a web crawl of <Link to="https://www.squarefoot.com.hk/" className="drawer-link">Squarefoot</Link>, an agency website. 
+        </span>
       </p>
     </div>
   );

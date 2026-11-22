@@ -2,14 +2,13 @@ import { Fragment } from "react";
 import { Link } from "react-router-dom";
 import { buildFilterSearch } from "../lib/filterUrl";
 import { useJourney } from "../state/journey";
-import { useTheme } from "../state/theme";
 
 const STAGES = [
   {
     n: 1,
     title: "Market pulse",
     to: "/market",
-    question: "Is it a buyer's or tenant's market?",
+    question: "Do you want to be a buyer or a tenant?",
     detail:
       "Price and rent cycles, gross yield against mortgage rates, and the buy-versus-rent gap for the same flat. Choose buy or rent here to set the path for the rest.",
     meta: "Class · 5/10/all years · rent or buy",
@@ -20,7 +19,7 @@ const STAGES = [
     n: 2,
     title: "District explorer",
     to: "/explore",
-    question: "Which district can I afford?",
+    question: "Where do you plan to live?",
     detail:
       "A map, a district ranking, a budget-fit chart and a trend. Buyers see mortgage reach; tenants see rent burden and rent trends.",
     meta: "Metric · quarter · in budget · compare",
@@ -31,7 +30,7 @@ const STAGES = [
     n: 3,
     title: "Shortlist",
     to: "/shortlist",
-    question: "Which estates should I visit?",
+    question: "Which estates should you visit?",
     detail:
       "What your budget buys across current listings, a sortable shortlist table and an estate profile. Columns follow your tenure.",
     meta: "Budget cap · age · MTR · transactions",
@@ -42,7 +41,6 @@ const STAGES = [
 
 export default function Home() {
   const brief = useJourney();
-  const mode = useTheme((state) => state.mode);
   const search = buildFilterSearch(brief);
 
   return (
@@ -60,8 +58,7 @@ export default function Home() {
           <p className="stage-eyebrow">Hong Kong private housing guide</p>
           <h1>A Practical Guide for Buyers and Tenants in HK</h1>
           <p className="welcome-lead">
-            Official price and rent statistics meet estate-level transactions and current listings. The
-            journey starts with the market cycle and ends with a visit list.
+            Official price and rent statistics meet estate-level transactions and listings. Gain insights from our dashboards and nail it in just 3 steps! 
           </p>
           <div className="welcome-actions">
             <Link className="btn btn-primary btn-lg" to={{ pathname: "/market", search }}>
@@ -86,7 +83,7 @@ export default function Home() {
               </div>
               <img
                 className="journey-shot"
-                src={`${import.meta.env.BASE_URL}${stage.shot}${mode === "dark" ? "-dark" : ""}.png`}
+                src={`${import.meta.env.BASE_URL}${stage.shot}.png`}
                 alt={stage.alt}
                 width={800}
                 height={400}
@@ -117,7 +114,13 @@ export default function Home() {
 
       <p className="welcome-note">
         <span>
-          Built from RVD, HKMA, C&amp;SD, Land Registry, HAD and derived Squarefoot data. Rent history before the latest quarter is modelled.
+          <p className="brand-sub">COMP7507 Group 24.</p> 
+          Data sources: <Link to="https://www.rvd.gov.hk/en/publications/property_market_statistics.html" className="drawer-link">RVD</Link>, 
+          <Link to="https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/monthly-statistical-bulletin/" className="drawer-link">HKMA</Link>, 
+          <Link to="https://www.censtatd.gov.hk/en/web_table.html?id=130-06806" className="drawer-link">C&amp;SD</Link>, 
+          <Link to="https://data.gov.hk/en-data/dataset/hk-lr-data4-landreg" className="drawer-link">Land Registry</Link>, 
+          <Link to="https://data.gov.hk/en-data/dataset/hk-had-json1-hong-kong-administrative-boundaries" className="drawer-link">HAD</Link> 
+          , and a web crawl of <Link to="https://www.squarefoot.com.hk/" className="drawer-link">Squarefoot</Link>, an agency website. 
         </span>
         <Link to="/methods" className="drawer-link">
           Methods & data →

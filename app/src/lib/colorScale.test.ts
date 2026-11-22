@@ -16,8 +16,8 @@ describe("divergingColor", () => {
   });
 
   it("uses red for the negative extreme and green for the positive extreme", () => {
-    expect(divergingColor(-10, -10, 20)).toBe("#9f1239");
-    expect(divergingColor(20, -10, 20)).toBe("#065f46");
+    expect(divergingColor(-10, -10, 20)).toBe("#7f1d1d");
+    expect(divergingColor(20, -10, 20)).toBe("#034638");
   });
 
   it("keeps the red/green sides on their own side of zero", () => {
@@ -47,8 +47,8 @@ describe("divergingLegend", () => {
   it("builds a gradient from the same colour scale", () => {
     const { gradient } = divergingLegend(-10, 20);
     expect(gradient.startsWith("linear-gradient(90deg,")).toBe(true);
-    expect(gradient).toContain("#9f1239");
-    expect(gradient).toContain("#065f46");
+    expect(gradient).toContain("#7f1d1d");
+    expect(gradient).toContain("#034638");
     expect(gradient).toContain("#ffffff");
   });
 

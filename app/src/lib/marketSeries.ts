@@ -1,4 +1,5 @@
 import type { AffordabilityRow, MarketEvent, RatePoint, RvdPoint, YieldPoint } from "../data/types";
+import { monthlyPayment } from "./finance";
 import { median, pctChange, shiftMonth } from "./stats";
 
 export type SeriesPoint = { month: string; value: number };
@@ -149,13 +150,46 @@ export function spreadSeries(
 
 export type BuyRentPoint = { year: number; rent: number; payment: number };
 
-/** 18-district median rent and mortgage payment for the 500 ft² benchmark. */
-export function buyVsRentSeries(rows: AffordabilityRow[]): BuyRentPoint[] {
+/** The brief's side of the comparison: which flat, and on what loan. */
+export type BuyRentAssumptions = {
+  /** Saleable area of the comparison flat, in ft². */
+  flatSize: number;
+  /** Deposit as a percentage of the price. */
+  depositPct: number;
+  /** Mortgage rate. Defaults to the row's benchmark rate. */
+  ratePct?: number;
+  /** Loan term in years. Defaults to the 30-year benchmark. */
+  years?: number;
+};
+
+/**
+ * 18-district median rent and mortgage payment by year.
+ *
+ * The stored columns are the 500 ft², 70% loan, 30-year benchmark. Passing
+ * `assumptions` rescales both lines to the brief's flat: rent moves with the
+ * area, and the payment is rebuilt from the year's price with the brief's
+ * deposit, rate and term.
+ */
+export function buyVsRentSeries(
+  rows: AffordabilityRow[],
+  assumptions?: BuyRentAssumptions,
+): BuyRentPoint[] {
   const byYear = new Map<number, { rent: number[]; payment: number[] }>();
   rows.forEach((row) => {
     const bucket = byYear.get(row.year) ?? { rent: [], payment: [] };
-    if (row.rent !== null) bucket.rent.push(row.rent);
-    if (row.monthly_payment !== null) bucket.payment.push(row.monthly_payment);
+    if (assumptions) {
+      const area = row.median_area_sqft > 0 ? row.median_area_sqft : 500;
+      const scale = assumptions.flatSize / area;
+      const price = row.price * scale;
+      const rate = assumptions.ratePct ?? row.mortgage_rate;
+      const years = assumptions.years ?? 30;
+      const payment = monthlyPayment(price * (1 - assumptions.depositPct / 100), rate, years);
+      if (row.rent > 0) bucket.rent.push(row.rent * scale);
+      if (payment > 0) bucket.payment.push(payment);
+    } else {
+      if (row.rent !== null) bucket.rent.push(row.rent);
+      if (row.monthly_payment !== null) bucket.payment.push(row.monthly_payment);
+    }
     byYear.set(row.year, bucket);
   });
   return [...byYear.entries()]
@@ -168,22 +202,40 @@ export function buyVsRentSeries(rows: AffordabilityRow[]): BuyRentPoint[] {
     .sort((a, b) => a.year - b.year);
 }
 
+export type BuyRentCrossover = {
+  /** First year in the new regime, for prose. */
+  year: number | null;
+  /** Interpolated intersection between the two annual points, for the marker. */
+  at: number | null;
+  buyAboveRent: boolean;
+};
+
 /**
  * Most recent year in which buying flipped from cheaper to dearer than renting
- * (or back). Returns the year and the current relationship.
+ * (or back). The crossing itself falls between two annual observations, so `at`
+ * carries the interpolated year for the chart marker while `year` names the
+ * first observation in the new regime. An exact tie neither starts nor ends a
+ * regime, so it cannot manufacture a crossover.
  */
-export function latestCrossover(points: BuyRentPoint[]): {
-  year: number | null;
-  buyAboveRent: boolean;
-} {
+export function latestCrossover(points: BuyRentPoint[]): BuyRentCrossover {
   let year: number | null = null;
-  for (let index = 1; index < points.length; index += 1) {
-    const previous = points[index - 1].payment - points[index - 1].rent;
-    const current = points[index].payment - points[index].rent;
-    if (Math.sign(previous) !== Math.sign(current)) year = points[index].year;
-  }
+  let at: number | null = null;
+  let regime = 0;
+  let previous: BuyRentPoint | null = null;
+  points.forEach((point) => {
+    const gap = point.payment - point.rent;
+    const sign = gap > 0 ? 1 : gap < 0 ? -1 : 0;
+    if (previous && regime !== 0 && sign !== 0 && sign !== regime) {
+      const previousGap = previous.payment - previous.rent;
+      const fraction = previousGap / (previousGap - gap);
+      year = point.year;
+      at = previous.year + fraction * (point.year - previous.year);
+    }
+    if (sign !== 0) regime = sign;
+    previous = point;
+  });
   const last = points[points.length - 1];
-  return { year, buyAboveRent: last ? last.payment > last.rent : false };
+  return { year, at, buyAboveRent: last ? last.payment > last.rent : false };
 }
 
 export function eventMarkers(events: MarketEvent[]): Array<{ month: string; label: string; type: string }> {

@@ -4,15 +4,15 @@ import { Link } from "react-router-dom";
 const STEPS = [
   {
     title: "Market pulse",
-    detail: "Is it a buyer's or tenant's market? Prices, rents, yields against mortgage rates, and the buy-vs-rent gap. Choose rent or buy here.",
+    detail: "Do you want to be a buyer or a tenant? Prices, rents, yields against mortgage rates, and the buy-vs-rent gap. Choose rent or buy here.",
   },
   {
     title: "District explorer",
-    detail: "See which districts your budget reaches, compare them on price or rent, movement and yield, and pick an area. The page changes for tenants and buyers.",
+    detail: "Where do you plan to live? See which districts your budget reaches, compare them on price or rent, movement and yield, and pick an area.",
   },
   {
     title: "Shortlist",
-    detail: "Filter estates by budget, age and MTR walk, check what your budget buys in current listings, and shortlist the visits.",
+    detail: "Which estates should you visit? Filter estates by budget, age and MTR walk, check what your budget buys in current listings, and shortlist the visits.",
   },
 ];
 
@@ -49,10 +49,8 @@ export default function GuideDrawer({ open, onClose }: { open: boolean; onClose:
 
         <div className="drawer-body">
           <p className="muted text-[11px]">
-            Three stages answer one question each. The first stage offers the choice — rent or buy —
-            which sets the budgets and charts of the other two. Stages 2 and 3 stay open and show the
-            buy path until you choose. Income, deposit or rent cap, flat size and district follow you
-            and are mirrored into the URL.
+            The 3 dashboards are designed to walk you through your housing journey! The first stage offers the choice — rent or buy —
+            which sets the budgets and charts of the other two. Stages 2 and 3 stay open so you can always adjust your preferences mid-way. 
           </p>
 
           <div className="guide-steps mt-3">
@@ -118,19 +116,16 @@ export default function GuideDrawer({ open, onClose }: { open: boolean; onClose:
                 loading="lazy"
               />
               <p>
-                Scan to open the atlas. The brief is encoded in the link, so the person opening it
-                lands on the same stage with the same income, deposit and district.
+                Share our app by scanning the QR code! 
               </p>
             </div>
           </section>
 
           <section className="drawer-section">
             <p className="muted text-[10px]">
-              Built from RVD, HKMA, C&amp;SD, Land Registry, HAD and derived Squarefoot data. For
-              research and illustration — not financial advice.
             </p>
             <Link to="/methods" onClick={onClose} className="drawer-link mt-2 inline-block text-[11px] font-medium">
-              Methods, definitions and limitations →
+              Data and Methods →
             </Link>
           </section>
         </div>

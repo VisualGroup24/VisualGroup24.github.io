@@ -31,6 +31,7 @@ data/raw/squarefoot/*
 data/raw/http/*
 !data/raw/http/*.xls
 !data/raw/http/*.xlsx
+!data/raw/mtr/
 data/interim/
 data/processed/*.parquet
 app/public/data/latest/
@@ -41,3 +42,6 @@ app/public/data/cache/
 tmp/
 .DS_Store
 Thumbs.db
+
+# Persona runner output
+scripts/persona-run/runs/

@@ -1,5 +1,21 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64">
-  <rect width="64" height="64" rx="14" fill="#115e59"/>
-  <path d="M16 18h7v11h11V18h7v28h-7V35H23v11h-7z" fill="#ffffff"/>
-  <path d="M44 18h4l-4 7z" fill="#5eead4"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="Hong Kong Private Housing Guide">
+  <title>Hong Kong Private Housing Guide</title>
+  <rect width="64" height="64" rx="14" fill="#034638" />
+  <g transform="translate(32 32) scale(1.12) translate(-24 -24.4)">
+    <defs>
+      <mask id="fav-holes" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+        <rect width="48" height="48" fill="#fff" />
+        <rect x="13.9" y="30.2" width="4.2" height="7.4" rx="1" fill="#000" />
+        <rect x="19.3" y="30.2" width="4.2" height="7.4" rx="1" fill="#000" />
+        <rect x="27.4" y="36" width="7.1" height="9" rx="1.3" fill="#000" />
+      </mask>
+    </defs>
+    <path fill="#ffffff" d="M2.5 27.5 24 6l21.5 21.5-4.95 4.95L24 16 7.45 32.45Z" />
+    <path fill="#ffffff" mask="url(#fav-holes)" d="M8.5 33.3 24 17.8l15.5 15.5v10.3H8.5Z" />
+    <path fill="#ffffff" d="M30.6 8.6h4.4v10h-4.4Z" />
+    <path fill="#ffffff" d="M29.8 7.8h6a1 1 0 0 1 1 1v1.2h-8V8.8a1 1 0 0 1 1-1Z" />
+    <path fill="none" stroke="#e1b74b" stroke-linecap="round" stroke-width="1.7" d="M32.8 7.2c0-2-2.6-2.2-2.6-4.2 0-1.6 1.7-2.2 2.9-1.4" />
+    <circle cx="33.4" cy="40.2" r="0.9" fill="#e1b74b" />
+    <rect x="2.6" y="44.5" width="42.8" height="2.4" rx="1.2" fill="#3f8171" />
+  </g>
 </svg>

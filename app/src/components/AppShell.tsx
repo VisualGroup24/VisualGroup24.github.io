@@ -8,7 +8,6 @@ import { buildFilterSearch, parseFilterSearch } from "../lib/filterUrl";
 import { fmtMonth } from "../lib/format";
 import { useMarket } from "../data/useMarket";
 import { useJourney } from "../state/journey";
-import { useTheme } from "../state/theme";
 
 const VISITED_KEY = "hka-visited";
 
@@ -25,8 +24,6 @@ function loadVisited(): string[] {
 export default function AppShell() {
   const location = useLocation();
   const brief = useJourney();
-  const mode = useTheme((state) => state.mode);
-  const toggleTheme = useTheme((state) => state.toggle);
   const { data: market } = useMarket();
 
   const [visited, setVisited] = useState<string[]>(loadVisited);
@@ -64,15 +61,6 @@ export default function AppShell() {
   ]);
 
   useEffect(() => {
-    document.documentElement.dataset.theme = mode;
-    try {
-      window.localStorage.setItem("hka-theme", mode);
-    } catch {
-      // Private mode: the theme still applies for this visit.
-    }
-  }, [mode]);
-
-  useEffect(() => {
     const path = location.pathname;
     const isHome = path === "/";
     const isReference = path === "/methods";
@@ -93,35 +81,31 @@ export default function AppShell() {
   const isHome = location.pathname === "/";
   const isReference = location.pathname === "/methods";
   const showJourney = !isHome && !isReference;
-  const asOf = market?.as_of ? `RVD to ${fmtMonth(market.as_of)}` : "Loading data…";
+  const asOf = market?.as_of ? `Last updated ${fmtMonth(market.as_of)}` : "Loading data…";
 
   return (
     <div className="shell">
       <header className="topbar">
-        <Link to={{ pathname: "/", search }} className="brand" aria-label="HK Housing Atlas home">
-          <span className="brand-mark" aria-hidden="true">
-            HK
-          </span>
+        <Link to={{ pathname: "/", search }} className="brand" aria-label="Hong Kong Private Housing Guide home">
+          <img
+            className="brand-mark"
+            src={`${import.meta.env.BASE_URL}logo-mark.svg`}
+            alt=""
+            width={28}
+            height={28}
+          />
           <span>
-            <span className="brand-name">Housing Atlas</span>
-            <span className="brand-sub">Private housing · 18 districts</span>
+            <span className="brand-name">Hong Kong</span>
+            <span className="brand-sub">Private housing guide</span>
           </span>
         </Link>
 
-        {showJourney ? <StageNav visited={visited} /> : <span className="topbar-home-hint">A guided housing journey</span>}
+        {showJourney ? <StageNav visited={visited} /> : <span className="topbar-home-hint">Supporting you throughout your decision workflow, with insights drawn from solid data!</span>}
 
         <div className="topbar-right">
           <span className="asof">{asOf}</span>
           <button type="button" className="btn btn-ghost" onClick={() => setGuideOpen(true)}>
-            Guide &amp; data
-          </button>
-          <button
-            type="button"
-            className="btn btn-ghost"
-            onClick={toggleTheme}
-            aria-label={mode === "dark" ? "Switch to light theme" : "Switch to dark theme"}
-          >
-            {mode === "dark" ? "Light" : "Dark"}
+            Quick start guide
           </button>
         </div>
       </header>

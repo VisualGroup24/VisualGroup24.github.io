@@ -19,7 +19,6 @@ import {
   VisualMapComponent,
 } from "echarts/components";
 import { CanvasRenderer } from "echarts/renderers";
-import { useTheme } from "../state/theme";
 import { CHART_FONT } from "../lib/chartOptions";
 
 echarts.use([
@@ -41,68 +40,38 @@ echarts.use([
 ]);
 
 /**
- * Registered themes give every chart the same axis, legend and tooltip chrome
- * without repeating it in each option builder. Both palettes are colour-safe
- * on the light and dark panels.
+ * Registered theme gives every chart the same axis, legend and tooltip chrome
+ * without repeating it in each option builder. The app is light-only.
  */
 const LIGHT_THEME = {
-  color: ["#0f766e", "#b45309", "#1d4ed8", "#be123c", "#7c3aed", "#0e7490"],
+  color: ["#034638", "#8a6a1f", "#027e4a", "#69726e", "#be123c", "#c3d2cb"],
   backgroundColor: "transparent",
-  textStyle: { fontFamily: CHART_FONT, fontSize: 10, color: "#334155" },
+  textStyle: { fontFamily: CHART_FONT, fontSize: 10, color: "#121b17" },
   legend: {
-    textStyle: { color: "#475569", fontSize: 9, fontFamily: CHART_FONT },
+    textStyle: { color: "#69726e", fontSize: 9, fontFamily: CHART_FONT },
     itemWidth: 10,
     itemHeight: 7,
     itemGap: 8,
   },
   tooltip: {
-    backgroundColor: "rgba(15,23,42,0.94)",
+    backgroundColor: "#121b17",
     borderWidth: 0,
-    textStyle: { color: "#f8fafc", fontSize: 10, fontFamily: CHART_FONT },
+    textStyle: { color: "#ffffff", fontSize: 10, fontFamily: CHART_FONT },
   },
   categoryAxis: {
-    axisLabel: { color: "#64748b", fontSize: 8.5 },
-    axisLine: { lineStyle: { color: "rgba(100,116,139,0.35)" } },
+    axisLabel: { color: "#69726e", fontSize: 8.5 },
+    axisLine: { lineStyle: { color: "rgba(105,114,110,0.35)" } },
     axisTick: { show: false },
     splitLine: { show: false },
   },
   valueAxis: {
-    axisLabel: { color: "#64748b", fontSize: 8.5 },
+    axisLabel: { color: "#69726e", fontSize: 8.5 },
     axisLine: { show: false },
-    splitLine: { lineStyle: { color: "rgba(100,116,139,0.16)" } },
-  },
-};
-
-const DARK_THEME = {
-  color: ["#2dd4bf", "#fbbf24", "#60a5fa", "#fb7185", "#a78bfa", "#34d399"],
-  backgroundColor: "transparent",
-  textStyle: { fontFamily: CHART_FONT, fontSize: 10, color: "#cbd5e1" },
-  legend: {
-    textStyle: { color: "#94a3b8", fontSize: 9, fontFamily: CHART_FONT },
-    itemWidth: 10,
-    itemHeight: 7,
-    itemGap: 8,
-  },
-  tooltip: {
-    backgroundColor: "rgba(2,6,23,0.95)",
-    borderWidth: 0,
-    textStyle: { color: "#f1f5f9", fontSize: 10, fontFamily: CHART_FONT },
-  },
-  categoryAxis: {
-    axisLabel: { color: "#94a3b8", fontSize: 8.5 },
-    axisLine: { lineStyle: { color: "rgba(148,163,184,0.35)" } },
-    axisTick: { show: false },
-    splitLine: { show: false },
-  },
-  valueAxis: {
-    axisLabel: { color: "#94a3b8", fontSize: 8.5 },
-    axisLine: { show: false },
-    splitLine: { lineStyle: { color: "rgba(148,163,184,0.16)" } },
+    splitLine: { lineStyle: { color: "rgba(105,114,110,0.16)" } },
   },
 };
 
 echarts.registerTheme("hka-light", LIGHT_THEME);
-echarts.registerTheme("hka-dark", DARK_THEME);
 
 type ChartProps = {
   option: Record<string, unknown>;
@@ -122,11 +91,10 @@ export default function Chart({
 }: ChartProps) {
   const container = useRef<HTMLDivElement>(null);
   const instance = useRef<echarts.ECharts | null>(null);
-  const dark = useTheme((state) => state.mode === "dark");
 
   useEffect(() => {
     if (!container.current) return;
-    const chart = echarts.init(container.current, dark ? "hka-dark" : "hka-light", {
+    const chart = echarts.init(container.current, "hka-light", {
       renderer: "canvas",
     });
     instance.current = chart;
@@ -138,13 +106,13 @@ export default function Chart({
       chart.dispose();
       instance.current = null;
     };
-    // The option is applied by the effect below; re-init only on theme change.
+    // The option is applied by the effect below.
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [dark]);
+  }, []);
 
   useEffect(() => {
     instance.current?.setOption(option, { notMerge: true });
-  }, [option, dark]);
+  }, [option]);
 
   useEffect(() => {
     const chart = instance.current;
@@ -154,7 +122,7 @@ export default function Chart({
     return () => {
       entries.forEach(([event, handler]) => chart.off(event, handler));
     };
-  }, [onEvents, dark]);
+  }, [onEvents]);
 
   return (
     <div

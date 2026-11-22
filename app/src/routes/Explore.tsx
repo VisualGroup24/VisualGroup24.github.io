@@ -16,6 +16,7 @@ import {
   quarterTick,
   shortQuarter,
   useChartTheme,
+  type ChartTheme,
 } from "../lib/chartOptions";
 import { fmtCompact, fmtMoney, fmtPctPlain, fmtPsf } from "../lib/format";
 import { maxAffordablePrice, maxRent, rentToIncome, rtiAxisBounds, rtiBand, type BudgetInput, type BudgetStatus } from "../lib/journey";
@@ -49,10 +50,10 @@ type RowPoint = {
   volume: number;
 };
 
-function statusColor(status: BudgetStatus, theme: { teal: string; amber: string; dark: boolean }): string {
-  if (status === "inside") return theme.teal;
-  if (status === "edge") return theme.amber;
-  return theme.dark ? "#475569" : "#cbd5e1";
+function statusColor(status: BudgetStatus, theme: ChartTheme): string {
+  if (status === "inside") return theme.rtiOk;
+  if (status === "edge") return theme.rtiWarn;
+  return theme.faint;
 }
 
 export default function Explore() {
@@ -352,9 +353,9 @@ export default function Explore() {
           ]),
           symbolSize: (value: number[]) => Math.max(6, Math.min(26, 6 + Math.log10(1 + value[2]) * 7)),
           itemStyle: {
-            color: theme.dark ? "#2dd4bf" : "#0f766e",
+            color: theme.teal,
             opacity: 0.7,
-            borderColor: theme.dark ? "#0b1220" : "#ffffff",
+            borderColor: theme.surface,
             borderWidth: 1,
           },
           label: {
@@ -402,8 +403,8 @@ export default function Explore() {
         type: "line",
         data: model.selectedSeries.map((point) => [point.month, Number(point.value.toFixed(2))]),
         showSymbol: false,
-        lineStyle: { width: 1.9, color: theme.teal },
-        itemStyle: { color: theme.teal },
+        lineStyle: { width: 1.9, color: theme.rtiOk },
+        itemStyle: { color: theme.rtiOk },
       });
     }
     if (model.compare) {
@@ -578,8 +579,8 @@ export default function Explore() {
                   Number(point.value.toFixed(2)),
                 ]),
                 showSymbol: false,
-                lineStyle: { width: 1.9, color: theme.teal },
-                itemStyle: { color: theme.teal },
+                lineStyle: { width: 1.9, color: theme.rtiOk },
+                itemStyle: { color: theme.rtiOk },
               },
             ]
           : []),
@@ -744,8 +745,8 @@ export default function Explore() {
         eyebrow="Stage 2 · District explorer"
         title={
           isRent
-            ? "Where can you afford to rent — and what do you give up?"
-            : "Where can you afford to buy — and what do you give up?"
+            ? "Where do you plan to rent?"
+            : "Where do you plan to buy?"
         }
         question={
           isRent
@@ -795,7 +796,7 @@ export default function Explore() {
         <BentoRow cols="minmax(0, 38fr) minmax(0, 30fr) minmax(0, 32fr)">
           <Panel
             title={`${METRIC_LABELS[metric]} map`}
-            subtitle={`${quarter} · ${onlyBudget ? "within budget only" : "all districts"}`}
+            subtitle={`${quarter}`}
             noteId="explore-map"
             loading={districtData.loading || geo.loading}
             error={districtData.error ?? geo.error}
@@ -804,7 +805,7 @@ export default function Explore() {
             footer={
               onlyBudget
                 ? `${model?.filteredOut ?? 0} districts hidden by your budget. Click to select or clear.`
-                : "Land-only 2001 boundaries; click a district to select or clear."
+                : "click a district to select or clear."
             }
           >
             {geo.data && model ? (
@@ -828,7 +829,7 @@ export default function Explore() {
             loading={districtData.loading || (!quartiles.data && !quartiles.error)}
             empty={!topEstates.length || !boxedEstates.length}
             emptyMessage="No quarterly history for the top estates."
-            footer={`Q1–Q3 box · median · min–max · ${boxedEstates.length}/${topEstates.length} shown.`}
+            footer={`Q1–Q3 box · median · min–max.`}
           >
             {boxedEstates.length ? <EstateBoxPlot estates={boxedEstates} /> : null}
           </Panel>
@@ -857,7 +858,7 @@ export default function Explore() {
             loading={districtData.loading}
             empty={!options || !model?.ranked.length}
             emptyMessage="No districts match."
-            footer="Region colours: blue Island · amber Kowloon · green New Territories."
+            footer="Region colours: blue Island · red Kowloon · green New Territories."
           >
             {options ? (
               <Chart

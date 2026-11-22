@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48" role="img" aria-label="Hong Kong Private Housing Guide">
+  <title>Hong Kong Private Housing Guide</title>
+  <defs>
+    <mask id="hka-mark-holes" maskUnits="userSpaceOnUse" maskContentUnits="userSpaceOnUse" x="0" y="0" width="48" height="48">
+      <rect width="48" height="48" fill="#fff" />
+      <rect x="13.9" y="30.2" width="4.2" height="7.4" rx="1" fill="#000" />
+      <rect x="19.3" y="30.2" width="4.2" height="7.4" rx="1" fill="#000" />
+      <rect x="27.4" y="36" width="7.1" height="9" rx="1.3" fill="#000" />
+    </mask>
+  </defs>
+
+  <!-- roof band: apex, eaves and the parallel underside -->
+  <path fill="#034638" d="M2.5 27.5 24 6l21.5 21.5-4.95 4.95L24 16 7.45 32.45Z" />
+  <!-- wall, peaked behind the roof, with a 1.8 gutter -->
+  <path
+    fill="#034638"
+    mask="url(#hka-mark-holes)"
+    d="M8.5 33.3 24 17.8l15.5 15.5v10.3H8.5Z"
+  />
+  <!-- chimney -->
+  <path fill="#034638" d="M30.6 8.6h4.4v10h-4.4Z" />
+  <path fill="#034638" d="M29.8 7.8h6a1 1 0 0 1 1 1v1.2h-8V8.8a1 1 0 0 1 1-1Z" />
+  <!-- smoke -->
+  <path
+    fill="none"
+    stroke="#e1b74b"
+    stroke-linecap="round"
+    stroke-width="1.7"
+    d="M32.8 7.2c0-2-2.6-2.2-2.6-4.2 0-1.6 1.7-2.2 2.9-1.4"
+  />
+  <circle cx="33.4" cy="40.2" r="0.9" fill="#8a6a1f" />
+  <rect x="2.6" y="44.5" width="42.8" height="2.4" rx="1.2" fill="#b6d3c6" />
+</svg>

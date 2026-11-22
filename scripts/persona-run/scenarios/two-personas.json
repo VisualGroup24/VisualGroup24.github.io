@@ -1,0 +1,38 @@
+{
+  "outName": "two-personas",
+  "viewport": { "w": 1440, "h": 900 },
+  "scale": 1.5,
+  "personas": [
+    {
+      "id": "kwok-buyer",
+      "name": "Kwok family",
+      "profile": "First-time buyers, one child, HK$58k/mo, 520 ft², 35% deposit, 30 years, DSR 40%; Kwun Tong against Kowloon City",
+      "tenure": "buy",
+      "income": 58000,
+      "size": 520,
+      "deposit": 35,
+      "rate": 3.875,
+      "years": 30,
+      "dsr": 40,
+      "district": "J",
+      "compare": "G",
+      "visitRows": [0, 1, 2]
+    },
+    {
+      "id": "fernandes-renter",
+      "name": "Fernandes family",
+      "profile": "Renters, two children, HK$60k/mo, 600 ft², RTI 40%, age 20–39, MTR ≤10, txn ≥5; Sha Tin against Tai Po",
+      "tenure": "rent",
+      "income": 60000,
+      "size": 600,
+      "rti": 40,
+      "district": "R",
+      "compare": "P",
+      "ageBand": "20-39",
+      "mtrBand": "<=10",
+      "minVolume": 5,
+      "sort": "value",
+      "visitRows": [0, 1]
+    }
+  ]
+}

@@ -10,6 +10,7 @@ import {
   yoySeries,
   yieldSeries,
 } from "./marketSeries";
+import { monthlyPayment } from "./finance";
 
 const RVD: RvdPoint[] = [
   { month: "2019-01", property_class: "ALL", price_index: 200, rent_index: 150 },
@@ -93,16 +94,55 @@ describe("market series helpers", () => {
     expect(series[0]).toEqual({ year: 2001, rent: 12_000, payment: 22_000 });
   });
 
-  it("finds the latest crossover year", () => {
+  it("rescales the comparison to the brief's flat size and deposit", () => {
+    const rows = [affordability(2001, "A", 10_000, 20_000)];
+    const series = buyVsRentSeries(rows, { flatSize: 1000, depositPct: 50, ratePct: 4.2, years: 30 });
+    // Rent scales with area: 10,000 × (1,000 / 500).
+    expect(series[0].rent).toBe(20_000);
+    // Price 5M × 2 = 10M; a 50% deposit leaves 5M borrowed over 30 years.
+    expect(series[0].payment).toBeCloseTo(monthlyPayment(5_000_000, 4.2, 30), 0);
+  });
+
+  it("finds the latest crossover year and where it falls between observations", () => {
     const points = [
       { year: 2001, rent: 20_000, payment: 15_000 },
       { year: 2002, rent: 20_000, payment: 25_000 },
       { year: 2003, rent: 20_000, payment: 30_000 },
     ];
-    expect(latestCrossover(points)).toEqual({ year: 2002, buyAboveRent: true });
+    // The two lines meet halfway between 2001 and 2002; the regime starts in 2002.
+    expect(latestCrossover(points)).toEqual({ year: 2002, at: 2001.5, buyAboveRent: true });
     expect(latestCrossover([{ year: 2001, rent: 1, payment: 2 }])).toEqual({
       year: null,
+      at: null,
       buyAboveRent: true,
     });
+  });
+
+  it("interpolates the crossing instead of snapping to the next year", () => {
+    const points = [
+      { year: 2022, rent: 20_000, payment: 16_000 },
+      { year: 2023, rent: 20_000, payment: 19_000 },
+      { year: 2024, rent: 20_000, payment: 24_000 },
+    ];
+    const { year, at } = latestCrossover(points);
+    expect(year).toBe(2024);
+    // The gap runs −1,000 (2023) to +4,000 (2024), so it crosses a fifth of the way in.
+    expect(at).toBeCloseTo(2023.2, 5);
+  });
+
+  it("does not invent a crossover from an exact tie", () => {
+    const tieInsideSameRegime = [
+      { year: 2001, rent: 10_000, payment: 9_000 },
+      { year: 2002, rent: 10_000, payment: 10_000 },
+      { year: 2003, rent: 10_000, payment: 9_500 },
+    ];
+    expect(latestCrossover(tieInsideSameRegime).year).toBeNull();
+
+    const tieAtTheTurn = [
+      { year: 2001, rent: 10_000, payment: 9_000 },
+      { year: 2002, rent: 10_000, payment: 10_000 },
+      { year: 2003, rent: 10_000, payment: 11_000 },
+    ];
+    expect(latestCrossover(tieAtTheTurn)).toMatchObject({ year: 2003, at: 2002 });
   });
 });

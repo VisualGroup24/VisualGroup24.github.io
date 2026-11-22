@@ -1,55 +1,32 @@
 @import "tailwindcss";
 
-@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
-
 @theme {
-  --font-sans: "Inter", "Noto Sans HK", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Outfit", "Noto Sans HK", system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root {
   color-scheme: light;
-  --bg: #f5f4ef;
+  --bg: #f5f6f7;
   --panel: #ffffff;
-  --panel-alt: #f1f0ea;
-  --text: #0f172a;
-  --text-muted: #64748b;
-  --border: #e2e0d8;
-  --border-soft: rgba(100, 116, 139, 0.16);
-  --border-strong: #c8c5ba;
-  --accent: #0f766e;
+  --panel-alt: #eef3f0;
+  --text: #121b17;
+  --text-muted: #69726e;
+  --border: #dfe7e3;
+  --border-soft: rgba(3, 70, 56, 0.12);
+  --border-strong: #c3d2cb;
+  --accent: #034638;
   --accent-contrast: #ffffff;
-  --accent-soft: rgba(15, 118, 110, 0.12);
-  --pos: #047857;
-  --pos-soft: rgba(4, 120, 87, 0.14);
+  --accent-soft: rgba(3, 70, 56, 0.08);
+  --pos: #027e4a;
+  --pos-soft: rgba(2, 126, 74, 0.12);
   --warn: #b45309;
   --warn-soft: rgba(180, 83, 9, 0.14);
   --neg: #be123c;
   --neg-soft: rgba(190, 18, 60, 0.12);
-  --row-hover: rgba(15, 118, 110, 0.07);
-  --shadow: 0 1px 2px rgba(15, 23, 42, 0.06);
-}
-
-html[data-theme="dark"] {
-  color-scheme: dark;
-  --bg: #0b1220;
-  --panel: #111a2c;
-  --panel-alt: #0e1728;
-  --text: #e2e8f0;
-  --text-muted: #94a3b8;
-  --border: #243044;
-  --border-soft: rgba(148, 163, 184, 0.16);
-  --border-strong: #3b4a63;
-  --accent: #2dd4bf;
-  --accent-contrast: #062925;
-  --accent-soft: rgba(45, 212, 191, 0.16);
-  --pos: #34d399;
-  --pos-soft: rgba(52, 211, 153, 0.16);
-  --warn: #fbbf24;
-  --warn-soft: rgba(251, 191, 36, 0.16);
-  --neg: #fb7185;
-  --neg-soft: rgba(251, 113, 133, 0.16);
-  --row-hover: rgba(45, 212, 191, 0.08);
-  --shadow: 0 1px 2px rgba(0, 0, 0, 0.4);
+  --row-hover: rgba(3, 70, 56, 0.06);
+  --shadow: 0 1px 2px rgba(18, 27, 23, 0.06);
+  --highlight: #e1b74b;
+  --highlight-strong: #8a6a1f;
 }
 
 * {
@@ -90,8 +67,8 @@ button {
 }
 
 ::selection {
-  background: #99f6e4;
-  color: #0f172a;
+  background: #cee0d8;
+  color: #034638;
 }
 
 :focus-visible {
@@ -125,16 +102,10 @@ button {
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
+  display: block;
+  flex: 0 0 auto;
   width: 28px;
   height: 28px;
-  border-radius: 7px;
-  background: var(--accent);
-  color: var(--accent-contrast);
-  font-size: 12px;
-  font-weight: 800;
-  letter-spacing: -0.02em;
 }
 
 .brand-name {
@@ -147,9 +118,12 @@ button {
 
 .brand-sub {
   display: block;
-  font-size: 9px;
-  color: var(--text-muted);
-  letter-spacing: 0.04em;
+  font-size: 8px;
+  font-weight: 600;
+  color: var(--highlight-strong);
+  letter-spacing: 0.13em;
+  line-height: 1.3;
+  text-transform: uppercase;
 }
 
 .topbar-right {
@@ -223,10 +197,11 @@ button {
   background: var(--accent);
   color: var(--accent-contrast);
   font-weight: 600;
+  box-shadow: inset 0 -2px 0 var(--highlight);
 }
 
 .step.active .step-n {
-  background: var(--accent-contrast);
+  background: var(--highlight);
   color: var(--accent);
   border-color: transparent;
 }
@@ -639,7 +614,7 @@ button {
 }
 
 .btn-ghost {
-  background: transparent;
+  background: var(--highlight);
 }
 
 .btn-icon {
@@ -692,7 +667,7 @@ button {
   background: var(--panel);
   color: var(--text);
   font-weight: 600;
-  box-shadow: 0 1px 2px rgba(15, 23, 42, 0.14);
+  box-shadow: 0 1px 2px rgba(18, 27, 23, 0.14);
 }
 
 .seg.sm {
@@ -783,7 +758,11 @@ button {
 }
 
 .data-table tbody tr.is-selected td:first-child {
-  box-shadow: inset 2px 0 0 var(--accent);
+  box-shadow: inset 2px 0 0 var(--highlight);
+}
+
+.data-table .btn-icon[aria-pressed="true"] {
+  color: var(--highlight-strong);
 }
 
 .data-table .num {
@@ -795,7 +774,7 @@ button {
 .profile {
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 8px;
   height: 100%;
   overflow: auto;
   padding: 1px;
@@ -832,6 +811,73 @@ button {
   white-space: nowrap;
   overflow: hidden;
   text-overflow: ellipsis;
+}
+
+/* estate locator: a small static map above the profile key figures */
+
+.estate-map {
+  position: relative;
+  flex: 1 1 auto;
+  height: 220px;
+  min-height: 150px;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  overflow: hidden;
+  background: var(--panel-alt);
+}
+
+.estate-map-canvas,
+.estate-map .leaflet-container {
+  width: 100%;
+  height: 100%;
+  background: var(--panel-alt);
+}
+
+.estate-pin {
+  background: none;
+  border: 0;
+}
+
+.estate-pin svg {
+  display: block;
+  filter: drop-shadow(0 1px 1.5px rgba(18, 27, 23, 0.35));
+}
+
+.estate-map-link {
+  position: absolute;
+  top: 5px;
+  right: 5px;
+  z-index: 900;
+  padding: 2px 7px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.9);
+  font-size: 8px;
+  color: var(--text-muted);
+}
+
+.estate-map-link:hover {
+  color: var(--accent);
+  border-color: var(--border-strong);
+}
+
+.estate-map-note {
+  display: grid;
+  place-items: center;
+  height: 100%;
+  font-size: 9px;
+  color: var(--text-muted);
+}
+
+.estate-map .leaflet-control-attribution {
+  padding: 0 3px;
+  font: 7px/1.3 var(--font-sans);
+  background: rgba(255, 255, 255, 0.75);
+  color: var(--text-muted);
+}
+
+.estate-map .leaflet-control-attribution a {
+  color: var(--text-muted);
 }
 
 .range-head {
@@ -967,7 +1013,7 @@ button {
   z-index: 90;
   display: flex;
   justify-content: flex-end;
-  background: rgba(2, 6, 23, 0.42);
+  background: rgba(18, 27, 23, 0.42);
   backdrop-filter: blur(1px);
 }
 
@@ -986,7 +1032,7 @@ button {
   height: 100%;
   background: var(--panel);
   border-left: 1px solid var(--border);
-  box-shadow: -14px 0 36px rgba(2, 6, 23, 0.28);
+  box-shadow: -14px 0 36px rgba(18, 27, 23, 0.22);
 }
 
 .drawer.narrow {
@@ -1238,34 +1284,26 @@ button {
 }
 
 .hka-map-tooltip {
-  background: rgba(15, 23, 42, 0.92);
+  background: #121b17;
   border: 0;
   border-radius: 6px;
-  color: #f8fafc;
+  color: #ffffff;
   box-shadow: none;
   padding: 5px 7px;
 }
 
 .hka-map-tooltip::before {
-  border-top-color: rgba(15, 23, 42, 0.92);
+  border-top-color: #121b17;
 }
 
 .leaflet-container {
-  background: #e8ece9;
+  background: #eef3f0;
   font-family: var(--font-sans);
   border-radius: 8px;
 }
 
-html[data-theme="dark"] .leaflet-container {
-  background: #1a2436;
-}
-
 .hka-basemap {
   filter: grayscale(0.95) contrast(0.92) brightness(1.03);
-}
-
-html[data-theme="dark"] .hka-basemap {
-  filter: grayscale(0.9) contrast(0.85) brightness(0.55) invert(0);
 }
 
 /* --------------------------------------------------- desktop 1360 × 735 contract */
@@ -1393,14 +1431,14 @@ html[data-theme="dark"] .hka-basemap {
   }
 }
 
-/* shortlist: the listing scatter spans the left column, table and profile stack right */
+/* shortlist: the estate profile spans the left column, table and scatter stack right */
 
 @media (min-width: 1200px) and (min-height: 700px) {
   .shortlist-bento {
     grid-template-columns: minmax(0, 54fr) minmax(0, 46fr);
   }
 
-  .shortlist-bento .shortlist-buys {
+  .shortlist-bento .shortlist-profile {
     grid-column: 1;
     grid-row: 1 / span 2;
   }
@@ -1410,7 +1448,7 @@ html[data-theme="dark"] .hka-basemap {
     grid-row: 1;
   }
 
-  .shortlist-bento .shortlist-profile {
+  .shortlist-bento .shortlist-buys {
     grid-column: 2;
     grid-row: 2;
   }
@@ -1561,8 +1599,8 @@ html[data-theme="dark"] .hka-basemap {
 
 .welcome-qr {
   flex: 0 0 auto;
-  width: 112px;
-  height: 112px;
+  width: 125px;
+  height: 125px;
   padding: 5px;
   border: 1px solid var(--border);
   border-radius: 10px;
@@ -1622,7 +1660,7 @@ html[data-theme="dark"] .hka-basemap {
   background: var(--accent);
   clip-path: polygon(0 27%, 46% 27%, 46% 0, 100% 50%, 46% 100%, 46% 73%, 0 73%);
   opacity: 0.2;
-  filter: drop-shadow(0 6px 12px rgba(15, 118, 110, 0.28));
+  filter: drop-shadow(0 6px 12px rgba(3, 70, 56, 0.22));
   pointer-events: none;
   z-index: 3;
 }
@@ -1659,8 +1697,8 @@ html[data-theme="dark"] .hka-basemap {
   width: 20px;
   height: 20px;
   border-radius: 999px;
-  background: var(--accent);
-  color: var(--accent-contrast);
+  background: var(--highlight);
+  color: var(--accent);
   font-size: 9.5px;
   font-weight: 800;
 }
@@ -1724,6 +1762,7 @@ html[data-theme="dark"] .hka-basemap {
 .welcome-facts b {
   font-size: 11.5px;
   font-weight: 650;
+  color: var(--highlight-strong);
 }
 
 .welcome-facts span {

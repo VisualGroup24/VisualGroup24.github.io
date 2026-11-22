@@ -36,7 +36,7 @@ The three-stage revision is complete as of **2026-11-13**. It replaces the earli
 | 3 | Stage 1 — Market pulse + rent/buy choice | complete |
 | 4 | Stage 2 — District explorer (buy/rent variants) | complete |
 | 5 | Stage 3 — Shortlist + what your budget buys | complete |
-| 6 | Data notes, Methods, Guide, dark mode, docs, captures | complete |
+| 6 | Data notes, Methods, Guide, light palette, docs, captures | complete |
 
 The full design and verification record is in [docs/JOURNEY_REBUILD_PLAN.md](docs/JOURNEY_REBUILD_PLAN.md).
 
@@ -133,7 +133,7 @@ KPIs: estates matching, median matching $/ft², cheapest, best yield, median age
 
 ### Data notes, guide and theme
 
-Every chart has a **?** button that opens a data note: what it is, its sources and how it is processed. The **Guide & data** button explains the three stages and the rent/buy choice, defines key terms, repeats the limitations, shows the QR code and links to `/methods`. Charts are palette-driven and re-render on the light/dark toggle; the choice is stored in `localStorage` and applied before first paint.
+Every chart has a **?** button that opens a data note: what it is, its sources and how it is processed. The **Guide & data** button explains the three stages and the rent/buy choice, defines key terms, repeats the limitations, shows the QR code and links to `/methods`. The interface is light-only and uses an HKU-inspired palette — deep green, gold, mint and warm greys, with amber and clay kept for warning and negative states. The typeface is Outfit, a free geometric sans standing in for HKU's Indivisible. Charts share the same palette and typeface.
 
 ![Methods & data](docs/screenshots-v3/methods.png)
 
@@ -144,8 +144,8 @@ visualProject/
   app/                      React app (welcome, three stages, Methods)
   pipeline/                 Python data pipeline (unchanged)
   data/                     raw + processed snapshots (unchanged)
-  scripts/                  setup, data build, dev, test, crawl
-  docs/                     METHODOLOGY, SOURCES, DATA_DICTIONARY, JOURNEY_REBUILD_PLAN
+  scripts/                  setup, data build, dev, test, crawl, persona runner
+  docs/                     METHODOLOGY, SOURCES, DATA_DICTIONARY, JOURNEY_REBUILD_PLAN, PERSONA_RUNNER, DASHBOARD_REPORT
   proposal.docx
 ```
 
@@ -272,12 +272,27 @@ Measured results:
 | 1440 × 900 | fit; stage-2 chart cells grow from about 222 px to 299 px |
 | Welcome at 390 × 844 | stacks and scrolls; no horizontal overflow |
 | Welcome arrows | 43.2 × 210 px at 20% opacity, centred on both card gaps; hidden below 900 px |
-| Dark mode at 1360 × 735 | fits; palette and map chrome switch |
+| Light palette at 1360 × 735 | single HKU-inspired light palette; fits the viewport |
 | Rent/buy choice | fresh `/market` shows both choices and an always-available next CTA; choosing adds `tenure=buy/rent` and switches both later stages |
 | Redirects | `/budget → /explore`, `/affordability → /explore`, `/decide → /shortlist`, `/districts → /explore`, query preserved |
 | Reset | returns to `/`, clears the path; stages remain open on the buy variant |
 
 Captures for this revision are in [docs/screenshots-v3/](docs/screenshots-v3/).
+
+### Persona runs
+
+The journey can also be walked by scripted personas instead of by hand. The
+runner needs the app running; it drives the real UI — brief, rent/buy choice,
+district, filters, estate profiles and stars — and records every stage.
+
+```powershell
+npm install --prefix scripts\persona-run
+node scripts\persona-run\drive.cjs scripts\persona-run\scenarios\two-personas.json
+```
+
+It writes `report.json` and one screenshot per stage to
+`scripts/persona-run/runs/<outName>/`. Scenario schema, output fields and
+troubleshooting: [docs/PERSONA_RUNNER.md](docs/PERSONA_RUNNER.md).
 
 ## Limitations
 
@@ -297,6 +312,8 @@ Captures for this revision are in [docs/screenshots-v3/](docs/screenshots-v3/).
 - [docs/METHODOLOGY.md](docs/METHODOLOGY.md) — how each figure is computed.
 - [docs/SOURCES.md](docs/SOURCES.md) — endpoints, coverage and licences.
 - [docs/DATA_DICTIONARY.md](docs/DATA_DICTIONARY.md) — every output field.
+- [docs/PERSONA_RUNNER.md](docs/PERSONA_RUNNER.md) — driving the real UI with scripted buyer and tenant personas.
+- [docs/DASHBOARD_REPORT.md](docs/DASHBOARD_REPORT.md) — narrative report on the three dashboards, decision workflow and two persona walkthroughs.
 
 ## License / attribution
 

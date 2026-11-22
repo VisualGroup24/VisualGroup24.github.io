@@ -1,9 +1,9 @@
 /** Diverging colour scale for signed metrics, centred on exactly zero. */
 
-// Matches the theme's rose/emerald semantic pair (KPI deltas) with deeper
-// 600/800 stops so the fills stay red and green over the light basemap.
-const NEGATIVE_RAMP = ["#ffffff", "#fecdd3", "#e11d48", "#9f1239"];
-const POSITIVE_RAMP = ["#ffffff", "#a7f3d0", "#059669", "#065f46"];
+// HKU green for positive changes, with a functional clay/rose negative side.
+// Deeper stops keep the fills readable over the light basemap.
+const NEGATIVE_RAMP = ["#ffffff", "#f3c6c6", "#be123c", "#7f1d1d"];
+const POSITIVE_RAMP = ["#ffffff", "#cee0d8", "#027e4a", "#034638"];
 
 function channel(hex: string, offset: number): number {
   return parseInt(hex.slice(offset, offset + 2), 16);

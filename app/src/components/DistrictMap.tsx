@@ -3,9 +3,14 @@ import L from "leaflet";
 import "leaflet/dist/leaflet.css";
 import type { DistrictCollection } from "../data/types";
 import { divergingColor, divergingLegend } from "../lib/colorScale";
-import { useTheme } from "../state/theme";
 
 type MetricFormat = (value: number | null) => string;
+
+const NO_DATA = "#363636";
+const OUTLINE = "#121b17";
+const BORDER = "#ffffff";
+const DIVERGING_BORDER = "#c3d2cb";
+const HOVER = "#034638";
 
 type Props = {
   geojson: DistrictCollection;
@@ -29,8 +34,8 @@ function scale(values: Record<string, number | null>, diverging: boolean) {
       return {
         min: 0,
         max: 0,
-        colorFor: () => "#d6d3d1",
-        gradient: "#d6d3d1",
+        colorFor: () => NO_DATA,
+        gradient: NO_DATA,
         zeroPct: 50,
       };
     }
@@ -42,7 +47,7 @@ function scale(values: Record<string, number | null>, diverging: boolean) {
       max,
       colorFor: (value: number | null | undefined) =>
         value === null || value === undefined || Number.isNaN(value)
-          ? "#d6d3d1"
+          ? NO_DATA
           : divergingColor(value, min, max),
       gradient,
       zeroPct,
@@ -51,7 +56,7 @@ function scale(values: Record<string, number | null>, diverging: boolean) {
 
   const min = numeric.length ? Math.min(...numeric) : 0;
   const max = numeric.length ? Math.max(...numeric) : 1;
-  const palette = ["#f0fdfa", "#99f6e4", "#2dd4bf", "#0f766e", "#134e4a"];
+  const palette = ["#f2faf6", "#cee0d8", "#7fd1ad", "#027e4a", "#034638"];
 
   // Quantile breaks spread the 18 districts across the palette instead of
   // letting one expensive outlier flatten the rest of the map.
@@ -60,7 +65,7 @@ function scale(values: Record<string, number | null>, diverging: boolean) {
     (q) => sorted[Math.floor((sorted.length - 1) * q)],
   );
   const colorFor = (value: number | null | undefined) => {
-    if (value === null || value === undefined || Number.isNaN(value)) return "#d6d3d1";
+    if (value === null || value === undefined || Number.isNaN(value)) return NO_DATA;
     const index = breaks.filter((edge) => value > edge).length;
     return palette[Math.min(index, palette.length - 1)];
   };
@@ -92,8 +97,6 @@ export default function DistrictMap({
   const onSelectRef = useRef(onSelect);
   const formatRef = useRef(formatValue);
   const labelRef = useRef(metricLabel);
-  const dark = useTheme((state) => state.mode === "dark");
-  const darkRef = useRef(dark);
 
   valuesRef.current = values;
   selectedRef.current = selected;
@@ -101,7 +104,6 @@ export default function DistrictMap({
   onSelectRef.current = onSelect;
   formatRef.current = formatValue;
   labelRef.current = metricLabel;
-  darkRef.current = dark;
 
   const { min, max, colorFor, gradient, zeroPct } = useMemo(
     () => scale(values, diverging),
@@ -124,7 +126,7 @@ export default function DistrictMap({
       maxZoom: 19,
     }).addTo(instance);
 
-    const outline = () => (darkRef.current ? "#e2e8f0" : "#0f172a");
+    const outline = () => OUTLINE;
 
     const geoLayer = L.geoJSON(geojson as unknown as GeoJSON.GeoJsonObject, {
       style: (feature) => {
@@ -133,7 +135,7 @@ export default function DistrictMap({
         return {
           fillColor: colorFor(value),
           fillOpacity: 0.8,
-          color: code === selectedRef.current ? outline() : divergingRef.current ? "#cbd5e1" : "#ffffff",
+          color: code === selectedRef.current ? outline() : divergingRef.current ? DIVERGING_BORDER : BORDER,
           weight: code === selectedRef.current ? 3 : 1,
         };
       },
@@ -143,7 +145,7 @@ export default function DistrictMap({
         path.on({
           click: () => onSelectRef.current(code),
           mouseover: () => {
-            path.setStyle({ weight: 2.5, color: darkRef.current ? "#f8fafc" : "#334155" });
+            path.setStyle({ weight: 2.5, color: HOVER });
             path.bringToFront();
           },
           mouseout: () => {
@@ -153,8 +155,8 @@ export default function DistrictMap({
                 code === selectedRef.current
                   ? outline()
                   : divergingRef.current
-                    ? "#cbd5e1"
-                    : "#ffffff",
+                    ? DIVERGING_BORDER
+                    : BORDER,
             });
           },
         });
@@ -166,7 +168,7 @@ export default function DistrictMap({
     if (bounds.isValid()) instance.fitBounds(bounds, { padding: [8, 8], maxZoom: 10 });
     map.current = instance;
 
-    // Panels resize when the rail collapses, the theme swaps or the window moves.
+    // Panels resize when the rail collapses or the window moves.
     const observer = new ResizeObserver(() => {
       instance.invalidateSize({ animate: false });
     });
@@ -186,14 +188,13 @@ export default function DistrictMap({
   useEffect(() => {
     const geoLayer = layer.current;
     if (!geoLayer) return;
-    const outline = dark ? "#e2e8f0" : "#0f172a";
     geoLayer.setStyle((feature) => {
       const code = feature?.properties?.district_code as string | undefined;
       const value = code ? values[code] : null;
       return {
         fillColor: colorFor(value),
         fillOpacity: 0.8,
-        color: code === selected ? outline : diverging ? "#cbd5e1" : "#ffffff",
+        color: code === selected ? OUTLINE : diverging ? DIVERGING_BORDER : BORDER,
         weight: code === selected ? 3 : 1,
       };
     });
@@ -206,11 +207,11 @@ export default function DistrictMap({
       (featureLayer as L.Path)
         .unbindTooltip()
         .bindTooltip(
-          `<div style="font-family:Inter,sans-serif;font-size:12px"><strong>${name}</strong><br/>${metricLabel}: ${formatValue(value ?? null)}</div>`,
+          `<div style="font-family:Outfit,'Noto Sans HK',sans-serif;font-size:12px"><strong>${name}</strong><br/>${metricLabel}: ${formatValue(value ?? null)}</div>`,
           { sticky: true, direction: "top", className: "hka-map-tooltip", opacity: 1 },
         );
     });
-  }, [values, selected, colorFor, diverging, formatValue, metricLabel, dark]);
+  }, [values, selected, colorFor, diverging, formatValue, metricLabel]);
 
   const fill = height === "100%";
 

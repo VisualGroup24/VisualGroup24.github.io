@@ -1,0 +1,40 @@
+{
+  "outName": "report-personas",
+  "viewport": { "w": 1440, "h": 900 },
+  "scale": 1.5,
+  "personas": [
+    {
+      "id": "stephen-buyer",
+      "name": "Stephen, 45",
+      "profile": "Senior banker, HK$150k/mo, 700 ft² on Hong Kong Island, 50% deposit, 25 years, DSR 50%; Central and Western against Southern, MTR ≤10 and yield sort",
+      "tenure": "buy",
+      "income": 150000,
+      "size": 700,
+      "deposit": 50,
+      "rate": 3.875,
+      "years": 25,
+      "dsr": 50,
+      "district": "A",
+      "compare": "D",
+      "mtrBand": "<=10",
+      "sort": "yield",
+      "visitRows": [0, 1]
+    },
+    {
+      "id": "fernandes-renter",
+      "name": "Fernandes family",
+      "profile": "Renters, two children, HK$60k/mo, 600 ft² in Sha Tin, RTI 40%; age 20–39, MTR ≤10, txn ≥5, value sort",
+      "tenure": "rent",
+      "income": 60000,
+      "size": 600,
+      "rti": 40,
+      "district": "R",
+      "compare": "P",
+      "ageBand": "20-39",
+      "mtrBand": "<=10",
+      "minVolume": 5,
+      "sort": "value",
+      "visitRows": [0, 1]
+    }
+  ]
+}

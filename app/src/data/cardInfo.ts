@@ -36,6 +36,11 @@ const FED: DataSource = {
   url: "https://www.federalreserve.gov/newsevents/pressreleases/monetary20220316a.htm",
 };
 
+const OSM: DataSource = {
+  label: "OpenStreetMap contributors — basemap tiles",
+  url: "https://www.openstreetmap.org/copyright",
+};
+
 export const DATA_NOTES: Record<string, DataNoteEntry> = {
   "journey-brief": {
     title: "The brief and the rent/buy choice",
@@ -69,10 +74,10 @@ export const DATA_NOTES: Record<string, DataNoteEntry> = {
   },
   "pulse-buy-rent": {
     title: "Buy vs rent, same flat",
-    what: "The 18-district median monthly rent and mortgage payment for a standard 500 ft² flat, 2001–2025. The crossover marks the most recent year buying became dearer or cheaper than renting.",
+    what: "The 18-district median monthly rent and mortgage payment for a flat at your brief's size and deposit, 2001–2025. The crossover marks the most recent year buying became dearer or cheaper than renting.",
     sources: [RVD, CSD, HAD],
     processing: [
-      "Rent = district rent/ft² × 500; payment uses a 70% 30-year loan at each year's effective rate proxy.",
+      "Rent = district rent/ft² × your flat size; the payment is rebuilt from each year's median price with your deposit, rate and term.",
       "Median across the 18 districts, so the line describes a typical district rather than a specific one.",
       "Income is the C&SD median household income for the same district-year; the series ends in 2025 while prices run to 2026.",
     ],
@@ -177,18 +182,21 @@ export const DATA_NOTES: Record<string, DataNoteEntry> = {
     sources: [SQUAREFOOT],
     processing: [
       "Rows are filtered by the stage filters: age band, MTR walk, minimum transactions and the budget cap.",
+      "MTR walk is the walking time stated in the listing text where it gives one; otherwise it is estimated from the estate-to-station distance at 4.5 km/h. At 45 minutes or more the column shows ≥45 rather than a precise figure.",
       "The shortlist is in-session only and is not serialised into the URL.",
       "Yield values outside 0–15% are flagged by the pipeline and excluded from the best-yield KPI.",
     ],
   },
   "shortlist-profile": {
     title: "Estate profile",
-    what: "The selected estate's latest metrics and where it sits in its market. Buyers see the full-history sale quartile range and the district median; tenants see the district's current rent distribution with the estate and rent cap marked.",
-    sources: [SQUAREFOOT],
+    what: "The selected estate's latest metrics, where it sits in its market, and a locator map. Buyers see the full-history sale quartile range and the district median; tenants see the district's current rent distribution with the estate and rent cap marked.",
+    sources: [SQUAREFOOT, OSM],
     processing: [
       "Buyer range = the estate's quarterly average sale $/ft²: Q1–Q3 band, median line, min–max whiskers; the marker is its latest transaction $/ft².",
       "Tenant range = p10–p90 of current rental-listing rent $/ft² in the district, with the p25–p75 band, median, this estate and your rent cap.",
       "Distributions with fewer than three listings are not drawn. Cost at your flat size is the estate $/ft² × your flat size.",
+      "MTR walk is the stated time where the listing text has one, otherwise an estimate from the straight-line distance to the nearest station at 4.5 km/h; ≥45 means at least 45 minutes.",
+      "The locator pin is the estate's own coordinates from its page's structured data, recovered from the crawl cache by scripts/extract-estate-coords.py; estates without a pair show a placeholder.",
     ],
   },
 };

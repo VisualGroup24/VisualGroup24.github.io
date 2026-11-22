@@ -1,10 +1,13 @@
 import { useMemo, useState } from "react";
 import Chart from "../components/Chart";
+import EstateMap from "../components/EstateMap";
 import Panel, { Bento } from "../components/Panel";
 import StageHeader from "../components/StageHeader";
 import { KpiStrip, type StatItem } from "../components/Stat";
 import { useDistrictData } from "../data/useDistrictData";
+import { useEstateCoords } from "../data/useEstateCoords";
 import { useEstateQuartiles } from "../data/useEstateQuartiles";
+import { useMtrWalk } from "../data/useMtrWalk";
 import { useListings } from "../data/useListings";
 import type { EstateLatest } from "../data/types";
 import { axisLabelStyle, baseOption, gridOf, useChartTheme } from "../lib/chartOptions";
@@ -30,6 +33,17 @@ import { useJourney } from "../state/journey";
 type AgeBand = EstateFilters["ageBand"];
 type MtrBand = EstateFilters["mtrBand"];
 type SortKey = EstateFilters["sort"];
+
+/** Rows rendered in the shortlist table; the rest stay reachable by sorting or narrowing. */
+const SHORTLIST_ROWS = 50;
+
+/** Walking times beyond this are not a walk to the station; say so instead. */
+const MTR_FAR_MINUTES = 45;
+
+function mtrLabel(minutes: number | null): string {
+  if (minutes === null) return "—";
+  return minutes >= MTR_FAR_MINUTES ? `≥${MTR_FAR_MINUTES}` : String(minutes);
+}
 
 const AGE_OPTIONS: Array<{ value: AgeBand; label: string }> = [
   { value: "any", label: "Age: any" },
@@ -61,6 +75,8 @@ function position(value: number, low: number, high: number): number {
 export default function Shortlist() {
   const districtData = useDistrictData();
   const quartiles = useEstateQuartiles();
+  const mtrWalk = useMtrWalk();
+  const estateCoords = useEstateCoords();
   const listings = useListings();
   const brief = useJourney();
   const theme = useChartTheme();
@@ -105,10 +121,18 @@ export default function Shortlist() {
       tenure: brief.tenure === "rent" ? "rent" : "sale",
       sort,
     };
-    const matched = filterEstates(data.estates, filters);
+    // Stated walking time wins; the model fills the estates that never had one.
+    const walk = mtrWalk.data;
+    const estates = data.estates.map((estate) => {
+      const computed = walk?.[estate.estate_id]?.minutes;
+      return estate.mtr_walk_minutes === null && computed !== undefined
+        ? { ...estate, mtr_walk_minutes: computed }
+        : estate;
+    });
+    const matched = filterEstates(estates, filters);
     const pool = brief.selectedDistrict
-      ? data.estates.filter((estate) => estate.district_code === brief.selectedDistrict)
-      : data.estates;
+      ? estates.filter((estate) => estate.district_code === brief.selectedDistrict)
+      : estates;
 
     const psfOf = (estate: EstateLatest) => (isRent ? estate.rent_psf : estate.price_psf) ?? 0;
     const values = matched.map(psfOf).filter((value) => value > 0);
@@ -161,10 +185,17 @@ export default function Shortlist() {
     selectedId,
     lookup,
     isRent,
+    mtrWalk.data,
   ]);
 
   const selected = model?.selected ?? null;
   const selectedQuartile = selected && quartiles.data ? quartiles.data[selected.estate_id] : null;
+  const selectedCoords = selected && estateCoords.data ? estateCoords.data[selected.estate_id] ?? null : null;
+  const coordsNote = estateCoords.error
+    ? "Location unavailable."
+    : estateCoords.data
+      ? "No mapped location for this estate."
+      : "Locating…";
   const districtMedian = isRent
     ? model?.districtRow?.rent_psf ?? null
     : model?.districtRow?.sale_psf ?? null;
@@ -241,7 +272,7 @@ export default function Shortlist() {
           type: "scatter",
           data: within.map(toPoint),
           symbolSize: 4,
-          itemStyle: { color: theme.teal, opacity: 0.5 },
+          itemStyle: { color: theme.rtiOk, opacity: 0.5 },
           emphasis: { itemStyle: { opacity: 1 } },
         },
         {
@@ -249,11 +280,11 @@ export default function Shortlist() {
           type: "scatter",
           data: outside.map(toPoint),
           symbolSize: 4,
-          itemStyle: { color: theme.dark ? "#475569" : "#cbd5e1", opacity: 0.5 },
+          itemStyle: { color: theme.faint, opacity: 0.75 },
           markLine: {
             silent: true,
             symbol: ["none", "none"],
-            lineStyle: { color: theme.amber, width: 1, type: "dashed" },
+            lineStyle: { color: theme.rose, width: 1, type: "dashed" },
             label: { show: true, fontSize: 7, color: theme.amber, position: "insideEndTop" },
             data: [
               { yAxis: cap, name: "budget", label: { formatter: "budget" } },
@@ -345,7 +376,7 @@ export default function Shortlist() {
     <>
       <StageHeader
         eyebrow="Stage 3 · Shortlist"
-        title="Which estates should you see — and what does your budget buy?"
+        title="Which estates should you visit, and what does your budget buy?"
         question={`Narrow ${districtName} to a visit list, then check what your ${isRent ? "rent" : "budget"} buys across current listings.`}
         actions={
           <>
@@ -430,7 +461,7 @@ export default function Shortlist() {
           <Panel
             className="shortlist-table"
             title="Shortlist table"
-            subtitle={`${Math.min(15, model?.matched.length ?? 0)} rows · click to profile`}
+            subtitle={`${Math.min(SHORTLIST_ROWS, model?.matched.length ?? 0)} available listings · click to view detailed profile`}
             noteId="shortlist-table"
             actions={
               <select
@@ -450,8 +481,8 @@ export default function Shortlist() {
             emptyMessage="No matching estates."
             padded
             footer={
-              model && model.matched.length > 15
-                ? `Showing 15 of ${model.matched.length}; narrow the filters or the cap.`
+              model && model.matched.length > SHORTLIST_ROWS
+                ? `Showing ${SHORTLIST_ROWS} of ${model.matched.length}; narrow the filters or the cap.`
                 : "Star an estate to keep it in your shortlist."
             }
           >
@@ -470,7 +501,7 @@ export default function Shortlist() {
                   </tr>
                 </thead>
                 <tbody>
-                  {(model?.matched.slice(0, 15) ?? []).map((estate) => (
+                  {(model?.matched.slice(0, SHORTLIST_ROWS) ?? []).map((estate) => (
                     <tr
                       key={estate.estate_id}
                       className={selected?.estate_id === estate.estate_id ? "is-selected" : undefined}
@@ -492,7 +523,7 @@ export default function Shortlist() {
                         {estate.yield_pct === null ? "—" : fmtPctPlain(estate.yield_pct, 2)}
                       </td>
                       <td className="num">{estate.building_age_years ?? "—"}</td>
-                      <td className="num">{estate.mtr_walk_minutes ?? "—"}</td>
+                      <td className="num">{mtrLabel(estate.mtr_walk_minutes)}</td>
                       <td className="num">{estate.volume}</td>
                       <td>
                         <button
@@ -522,8 +553,8 @@ export default function Shortlist() {
 
           <Panel
             className="shortlist-profile"
-            title="Estate profile"
-            subtitle={
+            subtitle="Estate profile"
+            title={
               selected
                 ? `${selected.name} · ${lookup[selected.district_code]?.name_en ?? selected.district_code}`
                 : "select an estate"
@@ -557,6 +588,17 @@ export default function Shortlist() {
           >
             {selected ? (
               <div className="profile">
+                {selectedCoords ? (
+                  <EstateMap
+                    latitude={selectedCoords[0]}
+                    longitude={selectedCoords[1]}
+                    name={selected.name}
+                  />
+                ) : (
+                  <div className="estate-map">
+                    <span className="estate-map-note">{coordsNote}</span>
+                  </div>
+                )}
                 <div className="profile-grid">
                   <div className="profile-kv">
                     <span>{isRent ? "Rent" : "Price"} $/ft²</span>
@@ -581,7 +623,7 @@ export default function Shortlist() {
                     <strong>
                       {selected.mtr_walk_minutes === null
                         ? "—"
-                        : `${selected.mtr_walk_minutes} min`}
+                        : `${mtrLabel(selected.mtr_walk_minutes)} min`}
                     </strong>
                   </div>
                   <div className="profile-kv">
