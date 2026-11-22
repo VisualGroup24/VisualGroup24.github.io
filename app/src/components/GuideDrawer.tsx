@@ -85,7 +85,7 @@ export default function GuideDrawer({ open, onClose }: { open: boolean; onClose:
               </li>
               <li>
                 <span>
-                  <b>PTI / RTI</b> — price or rent of a standard 500 ft² flat against household income.
+                  <b>PTI / RTI</b> — price or rent of against household income.
                 </span>
               </li>
               <li>

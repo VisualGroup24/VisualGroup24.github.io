@@ -1,8 +1,8 @@
-# HK Housing Atlas — three-stage journey with a rent/buy choice
+# Hong Kong Private Housing Guide — three-stage journey with a rent/buy choice
 
-> **Complete.** The three-stage revision landed on 2026-11-12, replacing the earlier five-stage layout. This document holds the stage specifications, state model and verification record for future work.
-> **Last updated:** 2026-11-13
-> **Palette note:** the app was re-skinned to a light-only HKU-inspired palette in November 2026; the dark-mode references below describe the earlier revision.
+> **Status.** Three stages — market pulse with the rent/buy choice, district explorer, shortlist — plus the welcome page and the Methods reference. This document holds the stage specifications, state model and verification record.
+> **Last updated:** 2026-11-22
+> **Palette:** light-only, HKU-inspired — deep green, gold, mint and warm greys; Outfit for type.
 > **Repo:** `C:\Users\micha\Desktop\dsh\visualProject` (git, branch `main`)
 > **App:** React 19 · Vite 8 · Tailwind 4 · ECharts 6 · Leaflet · Zustand · React Router 7
 
@@ -10,25 +10,7 @@
 
 ## 0. Status
 
-| Phase | Scope | Status |
-|---|---|---|
-| 0 | Delete stale UI, docs and assets (earlier revision) | **complete** |
-| 1 | Shell, 3-step nav, rent/buy choice, URL state, UI primitives | **complete** |
-| 2 | Welcome page (`/`) | **complete** |
-| 3 | Stage 1 — Market pulse (`/market`) + rent/buy choice | **complete** |
-| 4 | Stage 2 — District explorer (`/explore`), buy/rent variants | **complete** |
-| 5 | Stage 3 — Shortlist (`/shortlist`) + budget-buys | **complete** |
-| 6 | Data notes, Methods, Guide, dark mode, docs, captures | **complete** |
-
-**Current state:** `npm --prefix app run build` passes (TypeScript strict + Vite), `npm --prefix app test` passes 47 tests, and `python -m pytest pipeline/tests -q` passes 14. Every stage and both tenure variants measure exactly 735 px `scrollHeight` at 1360 × 735 with zero console errors. Captures are in `docs/screenshots-v3/`. No file in `pipeline/` or `data/` changed, and no JSON field was added.
-
-### 0.1 What changed from the five-stage revision
-
-- **Home page added at `/`.** The welcome page explains the journey and starts it; it is not a dashboard and has no rail.
-- **Market pulse moved to `/market` and now owns the rent/buy choice.** The old `momentum` chart was replaced by a decision panel with three signals and the choice.
-- **Five stages became three.** `/budget` merged into `/explore` as the budget-fit chart; `/decide` was folded into `/shortlist` as “what your budget buys” plus the estate profile. `/budget` and `/decide` redirect.
-- **Tenure is nullable and selects the variant.** Stages 2/3 stay open and show the buy variant until a path is chosen; both adapt their labels, metrics, KPIs, budgets and profiles.
-- **The PCA analysis was removed.** No scree, loadings, biplot, PCA data note or PCA wording remains. The pipeline's listing-level snapshot is reused as plain records for the budget-buys chart and tenant rent distribution.
+**Current state:** `npm --prefix app run build` passes (TypeScript strict + Vite), `npm --prefix app test` passes 50 tests, and `python -m pytest pipeline/tests -q` passes 14. Every stage and both tenure variants measure exactly 735 px `scrollHeight` at 1360 × 735 with zero console errors. Captures are in `docs/screenshots-v3/`. The pipeline and the official raw snapshots are untouched; the app adds `estate-coords.json` and `mtr-walk.json` alongside the pipeline's exports.
 
 ---
 
@@ -42,7 +24,7 @@
 | `/shortlist` | Stage 3 · Shortlist | Estate visit list + what the budget buys. |
 | `/methods` | Reference | Definitions, sources, limitations. No rail/stepper; scrolls internally. |
 
-**Redirects:** `/districts`, `/budget`, `/affordability → /explore`; `/decide → /shortlist`; unknown → `/`. Query strings are preserved. `/market` is now a real route, so the old `/market → /` redirect was removed.
+**Redirects:** `/districts`, `/budget`, `/affordability → /explore`; `/decide → /shortlist`; unknown → `/`. Query strings are preserved.
 
 **Rent/buy choice:** `tenure` is `"sale" | "rent" | null`, default `null`.
 
@@ -81,7 +63,7 @@
 
 1. **Price and rent indices** — RVD monthly indices, rebased 2019 = 100, class/window filters, nine event markers, inside zoom.
 2. **Yield vs effective mortgage rate** — gross yield against HIBOR+1.3 and BLR−2.5 with the shaded spread.
-3. **Buy vs rent, same flat** — 18-district median rent and mortgage payment for 500 ft², 2001–2025, last crossover marked (70% loan benchmark).
+3. **Buy vs rent, same flat** — 18-district median rent and mortgage payment from 2001 at the brief's flat size, deposit, rate and term; the most recent crossover is drawn at the interpolated intersection of the two lines, with the loan assumptions in the footnote.
 4. **Rent or buy? Your call** — non-chart decision panel: three signal rows (price vs rent momentum; yield vs mortgage; monthly buy-vs-rent cost for the user's flat size at their deposit/rate/term) and the two choice buttons. Choosing shows the next CTA; footnotes say the signals are descriptive, not advice.
 
 **KPIs (6):** price index + YoY; rent index + YoY; gross yield; yield − mortgage; median payment; median rent.
@@ -145,9 +127,9 @@
 
 **Visualisations**
 
-1. **What your budget buys** — sale listings, area vs total asking price, budget and size lines, reachable share, 99th-percentile clipping; footer adds the district asking premium vs transactions. Spans the full left column.
-2. **Shortlist table** — right column, top: 15 rows with estate, district, price $/ft², yield, age, MTR, transactions and star; sort control; click to profile.
-3. **Estate profile** — right column, bottom: metrics; full-history sale quartile range with latest and district-median markers; cost at flat size; budget verdict.
+1. **What your budget buys** — sale listings, area vs total asking price, budget and size lines, reachable share, 99th-percentile clipping; footer adds the district asking premium vs transactions. Right column, below the table.
+2. **Shortlist table** — right column, top: up to 50 rows with estate, district, price $/ft², yield, age, MTR, transactions and star; sort control; click to profile. MTR is the stated walking time where the listing text gives one and the modelled estimate otherwise, with `≥45` for anything 45 minutes or longer.
+3. **Estate profile** — left column, full height: locator map of the estate, then the metrics; full-history sale quartile range with latest and district-median markers; cost at flat size; budget verdict.
 
 **KPIs:** estates matching; median price $/ft²; cheapest; best yield; median age; matching transactions.
 
@@ -157,27 +139,29 @@
 
 **Visualisations**
 
-1. **What your rent buys** — rental listings, area vs monthly rent, rent-cap and size lines, reachable share, clipping. Spans the full left column.
-2. **Shortlist table** — right column, top: rent $/ft², yield, age, MTR, units, transactions, star.
-3. **Estate profile** — right column, bottom: metrics; **district rent distribution** from current rental listings (p10–p90 track, p25–p75 band, median, estate marker, rent-cap marker, n); monthly rent at flat size.
+1. **What your rent buys** — rental listings, area vs monthly rent, rent-cap and size lines, reachable share, clipping. Right column, below the table.
+2. **Shortlist table** — right column, top: rent $/ft², yield, age, MTR, units, transactions and star; up to 50 rows.
+3. **Estate profile** — left column, full height: locator map of the estate, then the metrics; **district rent distribution** from current rental listings (p10–p90 track, p25–p75 band, median, estate marker, rent-cap marker, n); monthly rent at flat size.
 
 **KPIs:** estates matching; median rent $/ft²; cheapest rent; best yield; median age; matching transactions.
 
-**Layout (both):** header 40 / KPI 52 / left column 54% what your budget buys, full height / right column 46% shortlist table above estate profile. The estate value scatter was removed.
+**Layout (both):** header 40 / KPI 52 / left column 54% estate profile, full height / right column 46% shortlist table above the budget-buys scatter. The profile body is a flex column, so the locator map absorbs the height left by the figures: 572 × 328 at 1360 × 735, 614 × 491 at 1440 × 900.
 
 ---
 
 ## 6. State, URL and data flow
 
-| Item | Change |
+| Item | Role |
 |---|---|
 | `state/journey.ts` | Brief with `tenure: "sale" \| "rent" \| null`, default null; `setTenure`; `reset` clears the path; shortlist in-session; `selectDistrict` click-to-toggle. |
-| `lib/filterUrl.ts` | Writes `tenure=buy` for sale and `tenure=rent` for rent; reads `buy`, `sale` and `rent`; omits tenure when null. All numeric keys and clamping unchanged. |
-| `state/theme.ts` | Light/dark in Zustand + `localStorage`; applied before first paint. |
+| `lib/filterUrl.ts` | Writes `tenure=buy` for sale and `tenure=rent` for rent; reads `buy`, `sale` and `rent`; omits tenure when null. Numeric keys are written only when they differ from defaults and clamped to their ranges. |
 | `lib/listings.ts` | Listing selection, reachable share, 99th-percentile clipping, rent-distribution quantiles. 5 unit tests. |
 | `data/useListings.ts` | Loads the pipeline's listing-level snapshot as `{district, tenure, price_psf, area}` records. |
+| `data/useEstateCoords.ts` | Loads `estate-coords.json` once and caches it; feeds the estate locator map. |
+| `data/useMtrWalk.ts` | Loads `mtr-walk.json` once and caches it; the shortlist prefers the stated `mtr_walk_minutes` and falls back to this. |
+| `components/EstateMap.tsx` | Leaflet locator for one estate: full-colour OSM tiles, district-free, a pin, and an "open in maps" link. |
 | `lib/districtMetrics.ts` | Adds `rent_yoy` and `districtBudgetRows` (per-district monthly price/rent, budget status, required income). |
-| `data/cardInfo.ts` | 15 data notes: brief/choice, four pulse notes, six explore notes (incl. most-traded estates), four shortlist notes. No PCA entry. |
+| `data/cardInfo.ts` | 15 data notes: brief/choice, four pulse notes, seven explore notes (incl. most-traded estates), three shortlist notes. No PCA entry. |
 
 Data flow: brief rail → Zustand → selectors → stage charts. The URL mirrors the brief. Listing data is fetched once and cached from `pca.json` as plain listing records; no PCA scores or dimension-reduction output is used.
 
@@ -185,15 +169,15 @@ Data flow: brief rail → Zustand → selectors → stage charts. The URL mirror
 
 ## 7. File map
 
-**New:** `routes/Home.tsx`, `components/TenureChoice.tsx`, `components/EstateBoxPlot.tsx` (reintroduced for stage 2), `lib/listings.ts` (+ test), `data/useListings.ts`.
+**Routes:** `routes/Home.tsx` (welcome), `routes/Pulse.tsx` (`/market`), `routes/Explore.tsx`, `routes/Shortlist.tsx`, `routes/Methods.tsx`; `App.tsx` wires them and the legacy redirects.
 
-**Rewritten:** `App.tsx` (home + three stages + redirects), `components/StageNav.tsx` (3 steps), `components/AppShell.tsx` (no rail/stepper on home and Methods), `components/BriefRail.tsx` (nullable path, reset to home), `routes/Pulse.tsx`, `routes/Explore.tsx`, `routes/Shortlist.tsx`, `routes/Methods.tsx`, `components/GuideDrawer.tsx`, `components/DataNote.tsx`, `data/cardInfo.ts`, `lib/filterUrl.ts` (+ tests), `lib/districtMetrics.ts`, `styles.css`, `README.md`, `app/index.html`.
+**Components:** `AppShell` (top bar, rail, guide drawer), `StageNav`, `BriefRail`, `StageHeader`, `TenureChoice`, `Panel`/`Bento`, `Stat`, `Segmented`, `DataNote`, `GuideDrawer`, `Chart`, `DistrictMap`, `EstateBoxPlot`, `EstateMap`, `EmptyState`.
 
-**Deleted:** `routes/Budget.tsx`, `routes/Decide.tsx`, `components/PcaScreeLoadings.tsx`, `components/Checklist.tsx`, `data/usePca.ts`.
+**State, data and libs:** `state/journey.ts` (Zustand brief mirrored to the URL), `data/{useMarket,useDistricts,useDistrictData,useEstateQuartiles,useEstateCoords,useMtrWalk,useListings}.ts`, `data/cardInfo.ts` (15 data notes), `lib/{stats,finance,format,colorScale,listings,marketSeries,districtMetrics,chartOptions,journey,filterUrl}` with their tests.
 
-**Removed visuals:** pulse momentum, budget stress curve, PTI affordability scatter, asking-vs-transaction chart, district buy-vs-rent chart, decision checklist panel, all PCA output. The six-estate box plot was moved into stage 2 and reduced to the five most-traded estates of the chosen district.
+**Scripts and derived data:** `scripts/extract-estate-coords.py`, `scripts/fetch-mtr-stations.py` and `scripts/compute-mtr-walk.py` produce `estate-coords.json` and `mtr-walk.json`. `pipeline/**` and the official raw snapshots are unchanged.
 
-**Unchanged:** `main.tsx`, `vite.config.ts`, data hooks (`useMarket`, `useDistricts`, `useDistrictData`, `useEstateQuartiles`), `lib/{stats,finance,format,colorScale}` + tests, `pipeline/**`, `data/**`.
+**Not in the interface:** PCA output — no scree, loadings, biplot, PCA data note or PCA wording. The pipeline's listing-level snapshot is reused as plain records for the budget-buys chart and the tenant rent distribution.
 
 ---
 
@@ -219,11 +203,11 @@ Data flow: brief rail → Zustand → selectors → stage charts. The URL mirror
 
 ```powershell
 npm --prefix app run build     # tsc --noEmit + vite build
-npm --prefix app test          # 47 Vitest tests, 8 files
+npm --prefix app test          # 50 Vitest tests, 8 files
 python -m pytest pipeline/tests -q   # 14 pipeline tests
 ```
 
-Unit coverage includes the rent/buy URL round-trip (`tenure=buy|sale|rent`, null omitted), the listing sample (selection, reachability, clipping, rent quantiles), budget maths, series and formatting.
+Unit coverage includes the rent/buy URL round-trip (`tenure=buy|sale|rent`, null omitted), the listing sample (selection, reachability, clipping, rent quantiles), the buy-vs-rent series and crossover (interpolation, ties, flat-size/deposit rescaling), budget maths, series and formatting.
 
 **Puppeteer results**
 
@@ -236,16 +220,18 @@ Unit coverage includes the rent/buy URL round-trip (`tenure=buy|sale|rent`, null
 | Most-traded estate boxes | 5 rows at 1360 × 735; Sha Tin shows 5/5 boxes, Southern 4/5 (one top estate has no chart); tooltip states volume, n and period |
 | No-tenure `/explore` | renders the buy dashboard with no lock card; choosing Rent switches it to the tenant dashboard with `?tenure=rent` |
 | Tenant stage 2 | title “Where can you afford to rent…”; metrics Rent/Rent YoY/Yield |
-| Buyer stage 3 | panels what your budget buys (left, full height), shortlist table (right top), estate profile (right bottom) |
-| Tenant stage 3 | panels what your rent buys (left, full height), shortlist table, estate profile with district rent distribution (130 listings) |
+| Buyer stage 3 | panels estate profile (left, full height, with the locator map), shortlist table (right top, 50 rows), what your budget buys (right bottom) |
+| Tenant stage 3 | panels estate profile with the locator map and district rent distribution (left, full height), shortlist table, what your rent buys (right) |
+| Stage 3 profile | 554 px tall at 1360 × 735 with a 572 × 328 map; 719 px and 614 × 491 at 1440 × 900; no panel or page scroll |
+| MTR column | stated times where the listing gives one, modelled estimates otherwise; 45 minutes or more reads `≥45` |
 | Home after choice | chart previews visible; CTA remains Start exploring |
 | Redirects | `/budget?district=R → /explore?district=R`, `/decide → /shortlist`, `/affordability → /explore`, `/districts → /explore` |
 | Reset | `/`, welcome visible, path not chosen, all cards open |
-| Fit | welcome + all stage/tenure variants at 1360 × 735 (735 scrollHeight); 1440 × 900 grows cells; 390 × 844 stacks; dark fits |
+| Fit | welcome + all stage/tenure variants at 1360 × 735 (735 scrollHeight); 1440 × 900 grows cells; 390 × 844 stacks; light-only palette |
 | Data notes / guide | rent/buy note opens; guide has 3 steps; no PCA entry |
 | Methods | three stages, listing sample; no PCA section |
 
-**Captures:** `docs/screenshots-v3/` — home, market choice, buyer and tenant stages 2 and 3, Methods, dark and mobile.
+**Captures:** `docs/screenshots-v3/` — home, market choice, buyer and tenant stages 2 and 3, Methods, and the mobile welcome page.
 
 ---
 
@@ -260,7 +246,3 @@ Unit coverage includes the rent/buy URL round-trip (`tenure=buy|sale|rent`, null
 7. The visuals listed as dropped are not required in the new design.
 
 ---
-
-## 11. History
-
-The earlier five-stage revision (Phases 0–8, completed 2026-11-11) is superseded. Its routes `/budget` and `/decide` are now redirects; its momentum, stress, PTI, asking-vs-transaction and checklist visuals were folded into the three stages or dropped.
