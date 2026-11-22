@@ -8,9 +8,10 @@ type Props = {
 };
 
 /**
- * End-of-scroll navigation for narrow screens. The same destination sits in the
- * stage header, but on a phone that header is a long way above the final panel.
- * Hidden on desktop, where the header CTA is always in view.
+ * End-of-scroll navigation for narrow screens. The same destination is offered
+ * at the top of the page — the stage header CTA, or the welcome hero's primary
+ * button — but on a phone that is a long scroll away from the end. Hidden on
+ * desktop, where the top CTA is always in view.
  */
 export default function StageNext({ to, label }: Props) {
   const brief = useJourney();

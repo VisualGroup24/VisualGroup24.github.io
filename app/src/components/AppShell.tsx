@@ -60,6 +60,14 @@ export default function AppShell() {
     brief.rtiCap,
   ]);
 
+  // Each route starts at the top. On a phone the brief sits above the stage, and
+  // a next-step link at the bottom of one page would otherwise carry the scroll
+  // position into the next one.
+  useEffect(() => {
+    window.scrollTo(0, 0);
+    document.querySelector(".stage")?.scrollTo(0, 0);
+  }, [location.pathname]);
+
   useEffect(() => {
     const path = location.pathname;
     const isHome = path === "/";
@@ -100,12 +108,12 @@ export default function AppShell() {
           </span>
         </Link>
 
-        {showJourney ? <StageNav visited={visited} /> : <span className="topbar-home-hint">Supporting you with insights from data!</span>}
+        {showJourney ? <StageNav visited={visited} /> : <span className="topbar-home-hint">Nail it in just 3 steps!!</span>}
 
         <div className="topbar-right">
           <span className="asof">{asOf}</span>
           <button type="button" className="btn btn-ghost" onClick={() => setGuideOpen(true)}>
-            Quick start guide
+            How to use
           </button>
         </div>
       </header>
