@@ -1,0 +1,51 @@
+/* Document-specific print styles for DASHBOARD_REPORTv2.pdf.
+   Appended after the shared style.css by scripts/build-v2-pdf.py. */
+
+/* ---------- tables ---------- */
+
+/* A table keeps to one page when it can; only a table taller than a page may
+   split, and then its head repeats on the continuation page. The long-table
+   wrapper is added around the terminologies table by the build script. */
+table { break-inside: avoid; page-break-inside: avoid; }
+thead { display: table-header-group; }
+tr { break-inside: avoid; page-break-inside: avoid; }
+.longtable table { break-inside: auto; page-break-inside: auto; }
+
+/* A little denser than the shared sheet, so the decision-workflow table fits a
+   page together with the section introduction above it. */
+tbody td { padding-top: 1.9mm; padding-bottom: 1.9mm; }
+
+/* The five-column visualisation matrix is dense; a touch smaller keeps it legible. */
+table.matrix { font-size: 7.8pt; }
+table.matrix td:first-child { width: 25%; }
+
+/* ---------- figures ---------- */
+
+/* Dashboard screenshots run the full measure, one per line, so their charts and
+   KPI strips stay legible. */
+figure {
+  float: none;
+  width: 100%;
+  margin: 3mm 0 6mm;
+  break-inside: avoid;
+  page-break-inside: avoid;
+}
+figure img { width: 100%; height: auto; max-height: none; }
+figcaption { margin-top: 2mm; padding-right: 0; }
+
+/* The two estate-profile captures are portrait crops; they keep the half-width
+   float so the prose wraps beside them. */
+figure:has(img[src*="-05-profile"]) {
+  float: right;
+  width: 50%;
+  margin: 1mm 0 4mm 7mm;
+}
+figure:has(img[src*="-05-profile"]) img { max-height: 92mm; object-fit: contain; }
+
+ul, ol, table, h2, h3 { clear: both; }
+
+/* A subsection heading travels with the text that opens it. */
+h3 { break-after: avoid; page-break-after: avoid; }
+
+/* The terminologies label starts a fresh page, ahead of its long table. */
+.new-page { break-before: page; page-break-before: always; margin-top: 0; }

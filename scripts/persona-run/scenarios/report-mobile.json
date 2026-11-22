@@ -1,0 +1,22 @@
+{
+  "outName": "report-mobile",
+  "viewport": { "w": 390, "h": 844 },
+  "scale": 2,
+  "personas": [
+    {
+      "id": "mobile-renter",
+      "name": "Mobile renter",
+      "profile": "Narrow-viewport walkthrough of the tenant path: Sha Tin, HK$60k/mo, 600 ft², RTI 40%",
+      "tenure": "rent",
+      "income": 60000,
+      "size": 600,
+      "rti": 40,
+      "district": "R",
+      "compare": "P",
+      "mtrBand": "<=10",
+      "minVolume": 5,
+      "sort": "value",
+      "visitRows": [0]
+    }
+  ]
+}
