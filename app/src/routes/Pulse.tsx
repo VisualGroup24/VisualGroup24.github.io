@@ -3,6 +3,7 @@ import Chart from "../components/Chart";
 import Panel, { Bento, BentoRow } from "../components/Panel";
 import Segmented from "../components/Segmented";
 import StageHeader from "../components/StageHeader";
+import StageNext from "../components/StageNext";
 import { KpiStrip, type StatItem } from "../components/Stat";
 import TenureChoice from "../components/TenureChoice";
 import { useDistrictData } from "../data/useDistrictData";
@@ -641,6 +642,8 @@ export default function Pulse() {
           </Panel>
         </BentoRow>
       </Bento>
+
+      <StageNext to="/explore" label="Next: find your district" />
     </>
   );
 }

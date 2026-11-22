@@ -5,6 +5,7 @@ import EstateBoxPlot from "../components/EstateBoxPlot";
 import Panel, { Bento, BentoRow } from "../components/Panel";
 import Segmented from "../components/Segmented";
 import StageHeader from "../components/StageHeader";
+import StageNext from "../components/StageNext";
 import { KpiStrip, type StatItem } from "../components/Stat";
 import { useDistrictData } from "../data/useDistrictData";
 import { useDistricts } from "../data/useMarket";
@@ -989,6 +990,11 @@ export default function Explore() {
           </Panel>
         </BentoRow>
       </Bento>
+
+      <StageNext
+        to="/shortlist"
+        label={selectedName ? `Next: shortlist in ${selectedName}` : "Next: build your shortlist"}
+      />
     </>
   );
 }

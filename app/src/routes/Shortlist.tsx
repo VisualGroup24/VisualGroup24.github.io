@@ -3,6 +3,7 @@ import Chart from "../components/Chart";
 import EstateMap from "../components/EstateMap";
 import Panel, { Bento } from "../components/Panel";
 import StageHeader from "../components/StageHeader";
+import StageNext from "../components/StageNext";
 import { KpiStrip, type StatItem } from "../components/Stat";
 import { useDistrictData } from "../data/useDistrictData";
 import { useEstateCoords } from "../data/useEstateCoords";
@@ -747,6 +748,8 @@ export default function Shortlist() {
             ) : null}
           </Panel>
       </Bento>
+
+      <StageNext to="/methods" label="Methods & data" />
     </>
   );
 }

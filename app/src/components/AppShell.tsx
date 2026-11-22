@@ -100,7 +100,7 @@ export default function AppShell() {
           </span>
         </Link>
 
-        {showJourney ? <StageNav visited={visited} /> : <span className="topbar-home-hint">Supporting you throughout your decision workflow, with insights drawn from solid data!</span>}
+        {showJourney ? <StageNav visited={visited} /> : <span className="topbar-home-hint">Supporting you with insights from data!</span>}
 
         <div className="topbar-right">
           <span className="asof">{asOf}</span>

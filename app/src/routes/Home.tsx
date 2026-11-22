@@ -114,7 +114,7 @@ export default function Home() {
 
       <p className="welcome-note">
         <span>
-          <p className="brand-sub">COMP7507 Group 24.</p> 
+          <p className="sign-author">COMP7507 Group 24.</p> 
           Data sources: <Link to="https://www.rvd.gov.hk/en/publications/property_market_statistics.html" className="drawer-link">RVD</Link>, 
           <Link to="https://www.hkma.gov.hk/eng/data-publications-and-research/data-and-statistics/monthly-statistical-bulletin/" className="drawer-link">HKMA</Link>, 
           <Link to="https://www.censtatd.gov.hk/en/web_table.html?id=130-06806" className="drawer-link">C&amp;SD</Link>, 

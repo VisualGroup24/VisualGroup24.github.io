@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
 import { useDataNote } from "./DataNote";
 import Segmented from "./Segmented";
@@ -12,6 +13,8 @@ import {
 } from "../lib/journey";
 import { useJourney } from "../state/journey";
 import type { Tenure } from "../lib/filterUrl";
+
+const RAIL_OPEN_KEY = "hka-rail-open";
 
 function clamp(value: number, min: number, max: number): number {
   return Math.min(max, Math.max(min, value));
@@ -53,8 +56,58 @@ export default function BriefRail() {
   const districts = [...(data?.districts ?? [])].sort((a, b) => a.name_en.localeCompare(b.name_en));
   const onMarket = location.pathname === "/market";
 
+  // Open by default; the reader's choice survives stage navigation.
+  const [railOpen, setRailOpen] = useState(() => {
+    try {
+      const saved = window.sessionStorage.getItem(RAIL_OPEN_KEY);
+      if (saved !== null) return saved === "1";
+    } catch {
+      // Ignore storage failures; this is a cosmetic preference.
+    }
+    return true;
+  });
+
+  const districtName = brief.selectedDistrict
+    ? districts.find((district) => district.district_code === brief.selectedDistrict)?.name_en ??
+      brief.selectedDistrict
+    : "All Hong Kong";
+
+  const toggleRail = () => {
+    const next = !railOpen;
+    setRailOpen(next);
+    try {
+      window.sessionStorage.setItem(RAIL_OPEN_KEY, next ? "1" : "0");
+    } catch {
+      // Ignore storage failures.
+    }
+  };
+
   return (
-    <aside className="rail" aria-label="Your brief">
+    <aside className={railOpen ? "rail" : "rail is-collapsed"} aria-label="Your brief">
+      <button
+        type="button"
+        className="rail-toggle"
+        aria-expanded={railOpen}
+        onClick={toggleRail}
+      >
+        <span className="rail-toggle-title">Your brief</span>
+        <span className="rail-toggle-summary">
+          {isRent ? "Rent" : "Buy"} · {moneyShort(brief.monthlyIncome)}/mo · {brief.flatSize} ft² ·{" "}
+          {districtName}
+        </span>
+        <span className="rail-toggle-chevron" aria-hidden="true">
+          <svg width="12" height="12" viewBox="0 0 12 12" fill="none">
+            <path
+              d="M2.5 4.25 6 7.75l3.5-3.5"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </span>
+      </button>
+
       <div className="rail-group">
         <span className="rail-label">
           Path
