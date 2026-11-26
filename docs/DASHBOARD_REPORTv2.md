@@ -11,9 +11,9 @@
 **Visit our app at https://visualgroup24.github.io/ or scan the QR code**
 
 **Highlights:**
-- **The users can interact with our dashboards based on their financial standing and personal preferences.** Income, flat size, deposit/rate/DSR (or RTI cap) feed one affordability model that updates every stage together, and the buy/rent choice changes the metrics, charts, shortlist columns and estate profiles. The users have the flexibility to change their path, district or constraints in the decision process, with charts updating accordingly. 
-- **The district explorer turns 18 districts into a coordinated affordability screen.** The quantile choropleth, region-coloured ranking and  budget-fit bars share the same quarter and district panel, with a comparison district and a +200 bp stress line — so "where can I afford, and what do I give up?" is answerable without cross-checking conflicting views. 
-- **The shortlist drills from a district median to a feasible visit list.** Filters for age, MTR walk, transactions and budget cap feed a sortable table, an estate profile showing its position within its own history/district distribution, and a listings scatter with reachable share and asking premium.
+- **Our three dashboards constitute a complete user journey.** Each dashboard answers a question. Market pulse: Do you want to be a buyer or a tenant? District explorer: Where do you plan to live? Shortlist: Which estates should you visit? Walking down this funnel, you can make well-informed decisions with solid data in different levels of granularity. 
+- **The users can interact with our dashboards based on their financial standing and personal preferences.** You can input your income, expected flat size, deposit/rate/DSR (or RTI cap for tenants) in the brief rail to support an affordability model that updates and filters charts across dashboards. Choosing different paths (buy or rent) changes the visualizations shown to give you tailored decision support. You also have the flexibility to change your path, district or constraints anywhere in the decision process, and charts will update accordingly. 
+- **The final product is actionable insight.** In the final shortlist stage, you can filter estates for age, MTR walk, transaction volume and budget cap. you can then inspect estate profiles showing their geographic location and historic price distribution, and pin down an actual visit list. 
 
 *Group No. 24*
 
@@ -86,6 +86,16 @@ This app is built as a **three-stage decision journey** for a user who intends t
 2. **District explorer** — Where do you plan to live?
 3. **Shortlist** — Which estates should you visit?
 
+The workflow also allows for much flexibility. The user can, in the middle of the way, 
+
+- **Change the path.** The rail's Buy/Rent control stays available. Switching re-renders stages 2 and 3 with the other tenure's metrics while keeping the selected district and the shortlist.
+- **Change the district.** The stage-2 map, ranking, budget bars and rail selector are all inputs. Clicking the selected district again clears it, which is useful for comparing "all Hong Kong" with a specific area.
+- **Change the constraint.** On stage 3, filters are additive constraints. Removing one widens the set immediately; the KPI strip and the table respond together.
+
+The user eventually gets **a visit list and a budget map**: a small set of starred estates with detailed profile, plus a scatter that says what share of the current market is actually within reach.
+
+**The brief rail** is where the user input their financial standing and preferences to turn our abstract question into arithmetic.
+
 | # | Question the user is asking | Where it is answered | What the user does |
 |---|---|---|---|
 | 1 | What can my household afford? | Brief rail | Sets income, flat size and, later, the mortgage or rent terms |
@@ -100,16 +110,6 @@ This app is built as a **three-stage decision journey** for a user who intends t
 | 10 | What does my budget actually buy? | Stage 3 scatter and footer | Checks the reachable share and the asking premium |
 | 11 | What if I change my mind? | Any stage | Changes path, district or filters; the stages re-render |
 
-The workflow also allows for much flexibility. The user can, in the middle of the way, 
-
-- **Change the path.** The rail's Buy/Rent control stays available. Switching re-renders stages 2 and 3 with the other tenure's metrics while keeping the selected district and the shortlist.
-- **Change the district.** The stage-2 map, ranking, budget bars and rail selector are all inputs. Clicking the selected district again clears it, which is useful for comparing "all Hong Kong" with a specific area.
-- **Change the constraint.** On stage 3, filters are additive constraints. Removing one widens the set immediately; the KPI strip and the table respond together.
-
-The user eventually gets **a visit list and a budget map**: a small set of starred estates with detailed profile, plus a scatter that says what share of the current market is actually within reach.
-
-**The brief rail** is where the user input their financial standing and preferences to turn our abstract question into arithmetic.
-
 **Buyers** supply four numbers beyond income and flat size: a deposit percentage, a mortgage rate, a loan term and a DSR cap. The app converts them into a price ceiling:
 
 - the **deposit** is the share of the price paid upfront; a 50% deposit means the loan is the other 50%;
@@ -118,6 +118,7 @@ The user eventually gets **a visit list and a budget map**: a small set of starr
 - the **DSR cap** (debt servicing ratio) is the maximum share of monthly household income that the mortgage payment may consume.
 
 The app computes the largest loan whose monthly payment fits the DSR cap at that rate and term, then divides by the loan fraction to get the maximum price. It also computes the payment at that ceiling and the payment after a **+200 basis point** rate rise — a stress test two percentage points above the current rate.
+
 
 **Tenants** supply a rent-to-income (RTI) cap instead. The maximum rent is simply income × cap. 
 
@@ -224,9 +225,9 @@ The budget-fit panel shows the affordability frontier: seven districts are green
 
 **Step 3 — the shortlist.** On stage 3 they apply **Age 20–39**, **MTR ≤10**, **Txn ≥5** and sort by **value**. Nine of the district's 125 estates survive, at **HK$31–40/ft²** — Villa Oceania (HK$31), Villa Athena (HK$33), Pristine Villa (HK$36), and a cluster at HK$37–38 including Vista Paradiso, The Waterside, Marbella, Royal Ascot and Monte Vista. The table's median is HK$37/ft². They star Villa Oceania and Villa Athena.
 
-![Stage 3 for the Fernandes family](app-report/fernandes-renter-04-shortlist.png)
-
 The right-hand panel is the check on the district view: **5% of 130 current rental listings are inside their cap**, and 3 extreme listings were clipped. The market is mostly above their budget — but the estate-level filter has found the exceptions. The KPI strip summarises the filtered set: median HK$37/ft², cheapest HK$31/ft² (Villa Oceania), best yield 4.00% (Monte Vista), median age 28 and 78 matching transactions. The district rent distribution on Villa Athena's profile runs from HK$33 to HK$59/ft² at the 10th–90th percentiles; the estate's own HK$33 sits at the 10th percentile, well below the district median.
+
+![Stage 3 for the Fernandes family](app-report/fernandes-renter-04-shortlist.png)
 
 They star Villa Athena and open its profile.
 
@@ -255,6 +256,12 @@ Our app does not produce a single "correct" answer; it produces a shortlist of c
 
 The app succeeds because each visualisation is tied to a question, an encoding and an action.
 
+Several properties make our visualizations effective and informative.
+
+**Coordinated multiple views.** The brief rail is shared; the district selection propagates to the map, ranking, budget fit, yield and trend; the comparison district is consistent across panels; the shortlist filters propagate to the table and the KPI strip. **The user does not have to reconcile panels that used different quarters, metrics or district selections.**
+
+**Appropriate encodings.** Time series use position and slope; rankings use length; the map uses colour for level and a diverging scale for change; the box plot uses position and spread; the scatter uses position and colour; the profile uses position on a distribution. The encodings match the comparison the user is being asked to make.
+
 | Question | Visual | Encoding | What to look for | Decision it supports |
 |---|---|---|---|---|
 | Is the cycle turning? | Price and rent indices | Two lines on a shared 2019 = 100 scale, with event markers | Slope, gap between lines, crossings, behaviour around events | Timing and tenure |
@@ -266,12 +273,6 @@ The app succeeds because each visualisation is tied to a question, an encoding a
 | Which estates fit my brief? | Shortlist table | Columns, sort, filters | Price/rent per ft², yield, age, MTR, transactions | Visit list |
 | Is the asking price fair? | Scatter footer and estate profile | Position within a distribution; premium versus transactions | Percentile, premium, distance from district median | Offer range |
 | What does my budget buy? | Listings scatter | Area vs total cost, budget and size lines, colour | Density inside the budget line; reachable share | Expectations and negotiation |
-
-Several properties make our visualizations effective and informative.
-
-**Coordinated multiple views.** The brief rail is shared; the district selection propagates to the map, ranking, budget fit, yield and trend; the comparison district is consistent across panels; the shortlist filters propagate to the table and the KPI strip. **The user does not have to reconcile panels that used different quarters, metrics or district selections.**
-
-**Appropriate encodings.** Time series use position and slope; rankings use length; the map uses colour for level and a diverging scale for change; the box plot uses position and spread; the scatter uses position and colour; the profile uses position on a distribution. The encodings match the comparison the user is being asked to make.
 
 **Direct manipulation.** Clicking a district, a bar or a map polygon selects it; clicking the selected district clears it; the In-budget toggle applies the budget lens; the star turns a row into a task; the data-note button explains the method. The interface rewards exploration because every view is also an input.
 
@@ -301,7 +302,16 @@ Our Hong Kong private housing guide uses data visualization to answer the core q
 
 In this report, we also showcase how to use our app by considering two hypothetical user cases, a buyer and a tenant, whose financial standing and preferences very likely echo the users in reality. 
 
-Looking further, we can cooperate with real estate agencies to publish this app in production settings. 
+Looking further, we can cooperate with real estate agencies to publish this app in production settings.\
+\
+\
+\
+\
+\
+\
+\
+\
+COMP7507 Group 24
 
 ## 8. Appendix: sources and terminologies
 

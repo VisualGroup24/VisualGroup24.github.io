@@ -311,11 +311,11 @@ def cover_html(facts: dict, base: Path, eyebrow: str, footer: str,
     .highlights li {{ position: relative; padding-left: 4.6mm; margin: 0 0 4.8mm; }}
     .highlights li::before {{ content: ""; position: absolute; left: 0; top: 2.2mm;
                               width: 2.4mm; height: .7mm; background: var(--gold); }}
-    .highlights p {{ margin: 0; font-size: 9.7pt; line-height: 1.5; color: #2c3530; }}
+    .highlights p {{ margin: 0; font-size: 9pt; line-height: 1.5; color: #2c3530; }}
     .highlights b {{ color: var(--ink); }}
 
     .qrbox {{ flex: 0 0 50mm; text-align: center; }}
-    .qrbox img {{ width: 46mm; height: 46mm; display: block; margin: 0 auto 3mm;
+    .qrbox img {{ width: 46mm; height: 46mm; display: block; margin: 10mm auto 3mm;
                   border: .6pt solid #ded3c6; background: #fff; padding: 1.4mm; }}
     .visit {{ text-align: left; }}
     .visit .url {{ display: block; font-family: "Segoe UI", Arial, sans-serif;
